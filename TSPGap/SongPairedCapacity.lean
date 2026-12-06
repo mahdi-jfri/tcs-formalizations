@@ -33,8 +33,9 @@ theorem paired_absent_mean_profile {w : Finset ι → ℝ} {A U W : Finset ι}
   rw [expCard_union_of_disjoint w (disjoint_union_left.mpr ⟨hAW, hUW⟩),
     expCard_union_of_disjoint w hAU] at hauw
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 /-- Add one to the zero-target middle marker, not to the original law. -/
 theorem paired_present_mean_profile {w : Finset ι → ℝ} {A U W : Finset ι}
@@ -49,8 +50,9 @@ theorem paired_present_mean_profile {w : Finset ι → ℝ} {A U W : Finset ι}
   rw [expCard_union_of_disjoint w (disjoint_union_left.mpr ⟨hAW, hUW⟩),
     expCard_union_of_disjoint w hAU] at hauw
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 /-- Absent-Z coefficient bound. The sure count is explicit and cannot be
 deduced merely from the mean of W. -/

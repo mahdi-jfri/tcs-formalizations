@@ -1110,7 +1110,6 @@ theorem cutEdges_eq_arrow_union {S L R : Finset (Fin n)}
   have h2 : arrowCirc S L R
       = cutEdges S \ (arrowLeft S L ∪ arrowRight S R) := by
     rw [arrowCirc, sdiff_sdiff_left]
-    rfl
   rw [h2, Finset.union_sdiff_of_subset hsub]
 
 /-- Endpoint extraction for cut edges. -/
@@ -3463,7 +3462,6 @@ theorem cut_card_eq_two_of_counts {S L R : Finset (Fin n)}
     have hrw : arrowCirc S L R
         = cutEdges S \ (arrowLeft S L ∪ arrowRight S R) := by
       rw [arrowCirc, sdiff_sdiff_left]
-      rfl
     rw [hrw]
     exact Finset.disjoint_sdiff
   have d1 : Disjoint (arrowLeft S L ∩ T) (arrowRight S R ∩ T) :=

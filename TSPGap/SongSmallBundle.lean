@@ -55,8 +55,9 @@ theorem small_capacity_profile {a b v : ℝ}
     ThreeMeanProfile ![a, b, v - 1] ![0.499, smallPairSlack, smallTripleSlack] := by
   obtain ⟨ht, htp, hp⟩ := small_slacks
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

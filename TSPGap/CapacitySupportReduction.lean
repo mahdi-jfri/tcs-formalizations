@@ -146,7 +146,7 @@ theorem exists_rigid_reduction {A : R → C → ℝ} (hA : IsStochastic A)
         IsRigid B ∧ SupportedBy B A from this _ A rfl hA
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro A hn hA
     by_cases hr : IsRigid A
     · exact ⟨A, hA, fun _ => rfl, le_rfl, hr, fun _ _ h => h⟩

@@ -24,9 +24,10 @@ theorem lowerBound_le_totalGain {N : ℕ} (hN : 0 < N) :
 
 /-- One million is substituted only into a closed rational expression. -/
 theorem totalGain_gt_target : targetGap < ThresholdSlack.totalGain H layers kappa := by
-  have hnum := final_arithmetic
+  have hnum : targetGap < lowerBound layers := by linarith [final_arithmetic]
   have hbound := lowerBound_le_totalGain (show 0 < layers by norm_num [layers])
-  linarith
+  generalize ThresholdSlack.totalGain H layers kappa = g at hbound ⊢
+  exact hnum.trans_le hbound
 
 /-- The resulting slack bounds, with the threshold certificates made explicit.
 Different layers may use different hierarchies and refined coordinate types

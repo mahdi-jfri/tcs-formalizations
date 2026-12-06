@@ -1670,7 +1670,6 @@ theorem cutSum_eq_arrow_sum (x : Sym2 (Fin n) → ℝ) {S L R : Finset (Fin n)}
     Finset.sum_union hLR
   have h2 : arrowCirc S L R = cutEdges S \ (arrowLeft S L ∪ arrowRight S R) := by
     rw [arrowCirc, sdiff_sdiff_left]
-    rfl
   rw [h2, cutSum, ← Finset.sum_sdiff hsub, h1]
   ring
 

@@ -72,6 +72,7 @@ theorem logValue_mix {A B D : R → C → ℝ}
   apply Finset.sum_le_sum
   intro i hi
   have h := strictConcaveOn_log_Ioi.concaveOn.2
+    (x := ∑ j, B i j * x j) (y := ∑ j, D i j * x j)
     (row_value_pos hB hx i) (row_value_pos hD hx i) ha hb hab
   simp only [smul_eq_mul] at h
   convert h using 1

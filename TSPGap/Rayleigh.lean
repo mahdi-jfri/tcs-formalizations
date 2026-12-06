@@ -246,7 +246,7 @@ theorem pderiv_genPoly_eq (w : Finset ι → ℝ) {i j : ι} (hij : i ≠ j) :
     pderiv i (genPoly w) = X j * genPoly (sectorA w i j) + genPoly (sectorB w i j) := by
   classical
   rw [pderiv_genPoly, genPoly_split _ j]
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · refine congrArg (fun q => X j * q) (congrArg genPoly (funext fun V => ?_))
     by_cases hj : j ∈ V
     · simp [sectorA, hj]
@@ -264,7 +264,7 @@ theorem pderiv_genPoly_eq' (w : Finset ι → ℝ) {i j : ι} (hij : i ≠ j) :
     pderiv j (genPoly w) = X i * genPoly (sectorA w i j) + genPoly (sectorC w i j) := by
   classical
   rw [pderiv_genPoly, genPoly_split _ i]
-  congr 1
+  refine congrArg₂ (· + ·) ?_ ?_
   · refine congrArg (fun q => X i * q) (congrArg genPoly (funext fun V => ?_))
     by_cases hi : i ∈ V
     · simp [sectorA, hi]
@@ -291,7 +291,7 @@ theorem genPoly_split_two (w : Finset ι → ℝ) {i j : ι} (hij : i ≠ j) :
     · ring
     · rw [← pderiv_genPoly, pderiv_genPoly_eq w hij]
   · rw [genPoly_split _ j]
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · refine congrArg (fun q => X j * q) (congrArg genPoly (funext fun V => ?_))
       by_cases hj : j ∈ V
       · simp [sectorC, hj]
@@ -401,13 +401,13 @@ theorem rayleighNonneg_genPoly_ne {w : Finset ι → ℝ} (hstab : IsRealStable 
       / (sectorEval (sectorA w i j) x ε * Complex.I + sectorEval (sectorC w i j) x ε) with hTdef
   have hcontden : ContinuousAt (fun ε => sectorEval (sectorA w i j) x ε * Complex.I
       + sectorEval (sectorC w i j) x ε) 0 :=
-    (((continuous_sectorEval _ _).continuousAt).mul continuousAt_const).add
-      ((continuous_sectorEval _ _).continuousAt)
-  have hcontT : ContinuousAt T 0 := by
-    rw [hTdef]
-    exact ContinuousAt.div
-      ((((continuous_sectorEval _ _).continuousAt).mul continuousAt_const).add
-        ((continuous_sectorEval _ _).continuousAt)).neg hcontden hden0
+    (((continuous_sectorEval (sectorA w i j) x).continuousAt).mul continuousAt_const).add
+      ((continuous_sectorEval (sectorC w i j) x).continuousAt)
+  have hcontnum : ContinuousAt (fun ε => -(sectorEval (sectorB w i j) x ε * Complex.I
+      + sectorEval (sectorD w i j) x ε)) 0 :=
+    ((((continuous_sectorEval (sectorB w i j) x).continuousAt).mul continuousAt_const).add
+      ((continuous_sectorEval (sectorD w i j) x).continuousAt)).neg
+  have hcontT : ContinuousAt T 0 := hcontnum.div hcontden hden0
   -- at the real point the solution is strictly inside
   have hT0 : 0 < (T 0).im := by
     rw [hTdef]

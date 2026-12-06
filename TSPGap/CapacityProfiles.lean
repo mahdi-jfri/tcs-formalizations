@@ -61,8 +61,9 @@ theorem lemma521_capacity_profile {a b v ε : ℝ}
     (habv : 3 + 1.8 * ε ≤ a + b + v ∧ a + b + v ≤ 4.01) :
     ThreeMeanProfile ![a, b, v - 1] ![0.499, 1.9 * ε, 1.8 * ε] := by
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 /-- Lemma 5.22 uses the proved `1.49 ε` deficit, not the paper's sharper
 mean assumptions. This still clears the first Gurvits objective. -/
@@ -76,8 +77,9 @@ theorem lemma522_capacity_profile {a b v ε : ℝ}
     (habv : 2.99 ≤ a + b + v ∧ a + b + v ≤ 4 - 1.6 * ε) :
     ThreeMeanProfile ![a, b, v] ![0.497, 1.49 * ε, 1.49 * ε] := by
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 /-- The proposed 5.21 coefficient after the `exp(3) ≤ 21` extraction and
 the already proved conditioning-mass floor. No probability claim is made here. -/

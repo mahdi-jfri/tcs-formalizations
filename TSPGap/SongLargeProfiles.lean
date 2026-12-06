@@ -52,8 +52,9 @@ theorem large_mean_profile {a b v h r eta D : ℝ}
       a + b + v ≤ 4 - 2 * h + 2 * r + 4 * eta) :
     ThreeMeanProfile ![a, b, v] ![1 / 2, D, D] := by
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 /-- The actual hierarchy uses `eta = 7u`; the payment envelope is `14u`. -/
 theorem hierarchy_error_budget {u : ℝ} (hu : u ≤ H) : 7 * u ≤ d₀ / 2 := by

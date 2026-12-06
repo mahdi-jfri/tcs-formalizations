@@ -70,7 +70,8 @@ theorem song_gap_strict :
         ∀ (x : Sym2 (Fin n) → ℝ), x ∈ subtourLP n →
           ∃ (v : Fin n) (w : (⊤ : SimpleGraph (Fin n)).Walk v v),
             w.IsHamiltonianCycle ∧ tourCost c w ≤ (3 / 2 - ε) * lpCost c x :=
-  ⟨ThresholdSlack.totalGain Song.H Song.layers Song.kappa, Song.totalGain_gt_target,
+  ⟨ThresholdSlack.totalGain Song.H Song.layers Song.kappa,
+    by with_reducible exact Song.totalGain_gt_target,
     fun _ hn _ hc _ hx => song_gap_exact hn hc hx⟩
 
 /-- Every metric TSP instance has a tour within 3/2 - 2.05522e-30 of any subtour LP point. -/

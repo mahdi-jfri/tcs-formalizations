@@ -328,7 +328,7 @@ theorem deg_edgeSet_add_eq {p : Walk G u w} (hp : p.IsTrail) (x : V) :
     omega
 
 theorem mem_odd_edgeSet_iff {p : Walk G u w} (hp : p.IsTrail) {x : V} :
-    x ∈ G.odd p.edgeSet ↔ Xor' (x = u) (x = w) := by
+    x ∈ G.odd p.edgeSet ↔ Xor (x = u) (x = w) := by
   have h := deg_edgeSet_add_eq hp x
   rw [mem_odd, Nat.odd_iff]
   by_cases hxu : x = u <;> by_cases hxw : x = w
@@ -348,7 +348,7 @@ theorem isEven_edgeSet_of_closed {p : Walk G u u} (hp : p.IsTrail) : G.IsEven p.
   rw [isEven_iff_odd_eq_empty]
   refine eq_empty_of_forall_notMem fun x hx => ?_
   rw [mem_odd_edgeSet_iff hp] at hx
-  simp [Xor'] at hx
+  simp [Xor] at hx
 
 /-- The boundary of an open trail. -/
 theorem odd_edgeSet_of_ne {p : Walk G u w} (hp : p.IsTrail) (huw : u ≠ w) :

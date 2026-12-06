@@ -41,8 +41,9 @@ theorem lemma521_capacity_profile_of_le_milli {a b v ε : ℝ}
     (habv : 3 + 1.8 * ε ≤ a + b + v ∧ a + b + v ≤ 4.01) :
     ThreeMeanProfile ![a, b, v - 1] ![0.499, 1.9 * ε, 1.8 * ε] := by
   apply threeMeanProfile_of_seven
-  all_goals try rw [abs_le]
-  all_goals (try constructor) <;> linarith
+  · linarith
+  · linarith
+  all_goals rw [abs_le]; constructor <;> linarith
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

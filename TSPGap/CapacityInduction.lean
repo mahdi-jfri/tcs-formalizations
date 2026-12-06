@@ -32,7 +32,7 @@ private theorem lower_bound_aux (N : ℕ) :
     profileProduct b (Finset.univ.erase s).card * targetValue κ x ≤ value A x := by
   classical
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro R C _ _ _ A s κ b x hN hA hrig hκ hb hp hx hs
     have hb1 (c : C) (hcs : c ≠ s) : 0 < b 1 :=
       (hb 1 le_rfl (Finset.card_pos.mpr ⟨c, by simp [hcs]⟩)).1

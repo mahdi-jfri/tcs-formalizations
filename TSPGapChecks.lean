@@ -164,7 +164,8 @@ example : 14 * Song.H < Song.d₀ := by norm_num [Song.H, Song.d₀]
 example : ¬ (0.99997 < 1 - Song.sigma - 2 * Song.d₀) := by
   norm_num [Song.sigma, Song.d₀]
 example : Song.targetGap + 5.3e-36 < Song.lowerBound Song.layers := Song.final_arithmetic
-example : Song.targetGap < totalGain Song.H Song.layers Song.kappa := Song.totalGain_gt_target
+example : Song.targetGap < totalGain Song.H Song.layers Song.kappa := by
+  with_reducible exact Song.totalGain_gt_target
 
 end TSPGap
 
@@ -4380,7 +4381,7 @@ end Tours
 example : (0 : ℝ) < Song.targetGap ∧ kkoEps < Song.targetGap := by
   norm_num [Song.targetGap, kkoEps]
 
-example : Song.targetGap < ThresholdSlack.totalGain Song.H Song.layers Song.kappa :=
-  Song.totalGain_gt_target
+example : Song.targetGap < ThresholdSlack.totalGain Song.H Song.layers Song.kappa := by
+  with_reducible exact Song.totalGain_gt_target
 
 end TSPGap.SongThresholdChecks
