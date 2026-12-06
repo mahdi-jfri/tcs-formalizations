@@ -17,7 +17,7 @@ namespace PCP.ReferenceNP
 
 /-- Every language with a concrete polynomial-time witness checker belongs to
 the exact pinned ComplexityLib nondeterministic-machine class. -/
-theorem of_inNP {L : Complexity.Language} (hL : PCP.InNP Machine.PolyTimeRel L) :
+theorem of_inNP {L : Complexity.Language} (hL : PCP.InNP Machine.PolyTimeRel (· ∈ L)) :
     L ∈ Complexity.NP := by
   obtain ⟨cert⟩ := hL
   obtain ⟨k, M, runtime, hM⟩ :=
@@ -25,19 +25,18 @@ theorem of_inNP {L : Complexity.Language} (hL : PCP.InNP Machine.PolyTimeRel L) 
   apply ReferenceBoundedVerifier.mem_NP_of_bounded_verifier
     cert.witnessBound runtime M hM
   intro x
-  change L x ↔ _
   simpa only [Machine.ReferencePair.pair_mem_checkerLanguage, Set.mem_ofPred_eq]
     using cert.spec x
 
 /-- The concrete `FinTM2` certificate class is exactly ComplexityLib's NP.
 Neither direction requires a supplied machine simulation or cost premise. -/
 theorem mem_iff_inNP {L : Complexity.Language} :
-    L ∈ Complexity.NP ↔ PCP.InNP Machine.PolyTimeRel L :=
+    L ∈ Complexity.NP ↔ PCP.InNP Machine.PolyTimeRel (· ∈ L) :=
   ⟨to_inNP, of_inNP⟩
 
 /-- The same equality oriented from the concrete certificate definition. -/
 theorem inNP_iff_mem {L : Complexity.Language} :
-    PCP.InNP Machine.PolyTimeRel L ↔ L ∈ Complexity.NP :=
+    PCP.InNP Machine.PolyTimeRel (· ∈ L) ↔ L ∈ Complexity.NP :=
   mem_iff_inNP.symm
 
 end PCP.ReferenceNP

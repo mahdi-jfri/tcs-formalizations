@@ -28,15 +28,15 @@ example (n : ℕ) (tm : Complexity.NTM n) (L : Complexity.Language) (T : ℕ →
 
 /-- Independent intended signature of the forward reference-class inclusion. -/
 def IntendedInclusionType : Prop :=
-  ∀ {L : Complexity.Language}, L ∈ Complexity.NP → PCP.InNP PCP.Machine.PolyTimeRel L
+  ∀ {L : Complexity.Language}, L ∈ Complexity.NP → PCP.InNP PCP.Machine.PolyTimeRel (· ∈ L)
 
 /-- Independent intended converse, with the concrete source machine class. -/
 def IntendedConverseType : Prop :=
-  ∀ {L : Complexity.Language}, PCP.InNP PCP.Machine.PolyTimeRel L → L ∈ Complexity.NP
+  ∀ {L : Complexity.Language}, PCP.InNP PCP.Machine.PolyTimeRel (· ∈ L) → L ∈ Complexity.NP
 
 /-- The comparison concerns exactly the same binary language in both definitions. -/
 def IntendedEquivalenceType : Prop :=
-  ∀ {L : Complexity.Language}, PCP.InNP PCP.Machine.PolyTimeRel L ↔ L ∈ Complexity.NP
+  ∀ {L : Complexity.Language}, PCP.InNP PCP.Machine.PolyTimeRel (· ∈ L) ↔ L ∈ Complexity.NP
 
 /-- Independent longhand PCP guarantee, with the exact upstream NP premise. -/
 def IntendedPCPType : Prop :=
