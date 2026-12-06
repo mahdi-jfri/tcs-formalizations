@@ -93,8 +93,8 @@ python3 scripts/ip-pspace/review-check.py --output-dir review-artifacts/ip-pspac
   --cache-note "Mathlib cache downloaded for the committed dependency pins"
 ```
 
-The Lean pin is `leanprover/lean4:v4.35.0-rc2`; the Mathlib pin is
-`065356127b1dc0016f66b7283ce0ce2c4055aa55`. The dedicated runner builds the
+The Lean pin is `leanprover/lean4:v4.36.0`; the Mathlib pin is `v4.36.0`
+(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`). The dedicated runner builds the
 `IPPSPACE` target, then performs its axiom, public-statement, and provenance
 checks. To build all monorepo libraries as an additional integration check:
 

@@ -80,9 +80,9 @@ See the [TSP guide](../docs/tsp/README.md),
 
 ## Reproduce the local checks
 
-Lean and Mathlib are pinned to **4.35.0-rc2**, the minimum in Palomar's
+Lean and Mathlib are pinned to **v4.36.0** (upgraded from 4.35.0-rc2, the minimum in Palomar's
 [toolchain policy](https://github.com/PalomarRegistry/PalomarSubmission/blob/1703d7babd984ccc3831cdf89c28221abe34808f/toolchains.json)
-when these packages were prepared. Palomar's policies can change; check the
+when these packages were prepared). Palomar's policies can change; check the
 [current submission instructions](https://palomar-registry.org/how-to-submit)
 before submitting.
 

@@ -2,9 +2,9 @@
 
 The TSP formalization is a library within the shared
 [TCS formalizations package](../../README.md). Lean and Mathlib are pinned
-to **4.35.0-rc2** by [lean-toolchain](../../lean-toolchain) and
+to **v4.36.0** by [lean-toolchain](../../lean-toolchain) and
 [lake-manifest.json](../../lake-manifest.json). The manifest fixes Mathlib
-at revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
+at revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`v4.36.0`).
 
 ## Build and checks
 

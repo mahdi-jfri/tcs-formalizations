@@ -164,7 +164,7 @@ lake env lean scripts/toda/AxiomAudit.lean
 scripts/pcp/axiom-audit.sh
 ```
 
-The toolchain and Mathlib revision are pinned at **4.35.0-rc2** in
+The toolchain and Mathlib revision are pinned at **v4.36.0** in
 [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
 The cache command fetches compiled Mathlib dependencies. `lake build`
 compiles all five libraries, the Sunflower and TSP check files

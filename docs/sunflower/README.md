@@ -66,7 +66,7 @@ lake exe cache get
 lake build Sunflower SunflowerChecks
 ```
 
-The shared package pins Lean **4.35.0-rc2** and Mathlib **v4.35.0-rc2** in
+The shared package pins Lean **v4.36.0** and Mathlib **v4.36.0** in
 [lean-toolchain](../../lean-toolchain) and
 [lake-manifest.json](../../lake-manifest.json).
 The default `lake build` also builds TSPGap, its checks, and both Palomar packages.

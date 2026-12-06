@@ -69,7 +69,7 @@ lake exe cache get
 lake build TSPGap TSPGapChecks
 ```
 
-The project pins Lean **4.35.0-rc2** and Mathlib **v4.35.0-rc2**. The committed
+The project pins Lean **v4.36.0** and Mathlib **v4.36.0**. The committed
 [lake-manifest.json](../../lake-manifest.json) fixes the dependency revisions.
 Keep these pins when reproducing the result. The cache command downloads
 compiled dependencies; Lake then compiles the project. See the

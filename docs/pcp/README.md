@@ -64,7 +64,7 @@ differs between versions.
 ## Build and audit
 
 The PCP library shares the repository's pinned toolchain and Mathlib revision
-(v4.35.0-rc2). From the repository root:
+(v4.36.0). From the repository root:
 
 ```sh
 lake build PCP

@@ -363,8 +363,8 @@ agreement with the named upstream interactive declarations and establishes
 ## Build
 
 Run all commands from the **repository root**, not `docs/ip-pspace/`.
-Lean is pinned to **4.35.0-rc2**, and Mathlib to
-`065356127b1dc0016f66b7283ce0ce2c4055aa55`.
+Lean is pinned to **v4.36.0**, and Mathlib to **v4.36.0**
+(`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
 The repository's Lake manifest pins all transitive dependencies.
 
 For the dedicated IP = PSPACE checks, follow [RELEASE_NOTES.md](RELEASE_NOTES.md):
