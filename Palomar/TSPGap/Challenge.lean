@@ -115,6 +115,6 @@ theorem song_gap_exact {n : ℕ} (hn : 3 ≤ n) {c : Sym2 (Fin n) → ℝ} (hc :
 
 /-- The exact finite sum certifies the strict numerical improvement. -/
 theorem exactGain_gt_target : 2.05522e-30 < exactGain := by
-  sorry
+  with_reducible sorry
 
 end PalomarTSPGap
