@@ -7,6 +7,7 @@ Authors: Samuel Schlesinger
 module
 public import Complexitylib.Interop.SymbolTracks
 public import Mathlib.Computability.TuringMachine.PostTuringMachine
+public import Mathlib.Data.Fintype.Sum
 public import Cslib.Computability.Machines.Turing.MultiTape.Deterministic
 
 /-!
@@ -120,9 +121,8 @@ noncomputable def runAction (M : BinaryMachine) (q : M.State)
 
 /-- The finite binary CSLib simulator. -/
 noncomputable def machine (M : BinaryMachine) :
-    Turing.MultiTapeTM (Fintype.card M.Alphabet) Bool (Control M.State) where
-  q₀ := .copy
-  tr q input work := match q with
+    Turing.MultiTapeTM (Fintype.card M.Alphabet) Bool (Control M.State) :=
+  Turing.MultiTapeTM.ofTr .copy fun q input work => match q with
     | .run q => runAction M q work
     | .copy => match input with
       | none => idle M (some .rewind) none (-1)

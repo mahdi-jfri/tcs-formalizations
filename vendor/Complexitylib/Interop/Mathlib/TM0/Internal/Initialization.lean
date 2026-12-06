@@ -87,7 +87,7 @@ noncomputable def rewindCfg (M : BinaryMachine) (w : List Bool) (t : ℕ) (ht : 
 
 lemma copyCfg_zero (M : BinaryMachine) (w : List Bool) :
     copyCfg M w 0 (by lia) = (machine M).initCfg w := by
-  simp [copyCfg, Turing.MultiTapeTM.initCfg, Turing.Cfg.init, machine, inputContents_nil]
+  simp [copyCfg, Turing.MultiTapeNTM.initCfg, Turing.Cfg.init, machine, inputContents_nil]
 
 lemma copyCfg_step (M : BinaryMachine) (w : List Bool) (t : ℕ) (ht : t < w.length) :
     (machine M).step (copyCfg M w t ht.le) = copyCfg M w (t + 1) (by lia) := by
@@ -95,8 +95,8 @@ lemma copyCfg_step (M : BinaryMachine) (w : List Bool) (t : ℕ) (ht : t < w.len
     Turing.inputSymbolInner t (by simp [copyCfg, Nat.add_comm]) ht
   have hpos : (copyCfg M w t ht.le).inputPos.val ≠ w.length + 1 := by simp [copyCfg]; lia
   have hw : w.take (t + 1) = w.take t ++ [w[t]] := (List.take_concat_get' w t ht).symm
-  rw [Turing.MultiTapeTM.step_apply_of_state (q := .copy) rfl]
-  simp only [machine, hin]
+  rw [Turing.MultiTapeTM.step_of_state (q := .copy) rfl]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, hin]
   apply Turing.Cfg.ext
   · rfl
   · simpa [Turing.Action.apply, copyCfg] using
@@ -112,8 +112,8 @@ lemma copyCfg_end (M : BinaryMachine) (w : List Bool) :
     (machine M).step (copyCfg M w w.length le_rfl) = rewindCfg M w w.length le_rfl := by
   have hin : (copyCfg M w w.length le_rfl).inputSymbol = none :=
     Turing.inputSymbol_eq_none_of_boundary (Or.inr rfl)
-  rw [Turing.MultiTapeTM.step_apply_of_state (q := .copy) rfl]
-  simp only [machine, hin]
+  rw [Turing.MultiTapeTM.step_of_state (q := .copy) rfl]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, hin]
   apply Turing.Cfg.ext
   · rfl
   · have hp : (copyCfg M w w.length le_rfl).inputPos ≠ 0 := by
@@ -132,8 +132,8 @@ lemma rewindCfg_step (M : BinaryMachine) (w : List Bool)
     (machine M).step (rewindCfg M w (t + 1) ht) = rewindCfg M w t (by lia) := by
   have hin : (rewindCfg M w (t + 1) ht).inputSymbol = some (w[t]'(by lia)) :=
     Turing.inputSymbolInner t (by simp [rewindCfg, Nat.add_comm]) (by lia)
-  rw [Turing.MultiTapeTM.step_apply_of_state (q := .rewind) rfl]
-  simp only [machine, hin]
+  rw [Turing.MultiTapeTM.step_of_state (q := .rewind) rfl]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, hin]
   apply Turing.Cfg.ext
   · rfl
   · have hp : (rewindCfg M w (t + 1) ht).inputPos ≠ 0 := by
@@ -177,8 +177,8 @@ lemma rewindCfg_zero_sim (M : BinaryMachine) (w : List Bool) :
       ((machine M).step (rewindCfg M w 0 (by lia))) := by
   have hin : (rewindCfg M w 0 (by lia)).inputSymbol = none :=
     Turing.inputSymbol_eq_none_of_boundary (Or.inl rfl)
-  rw [Turing.MultiTapeTM.step_apply_of_state (q := .rewind) rfl]
-  simp only [machine, hin]
+  rw [Turing.MultiTapeTM.step_of_state (q := .rewind) rfl]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, hin]
   refine ⟨rfl, rfl, ?_⟩
   intro i z
   simp [idle, Turing.Action.apply, rewindCfg, inputContents, Turing.TM0.init]

@@ -204,7 +204,7 @@ private theorem binaryRippleSubCoreTM_suffix_reachesIn {n : ℕ}
       c'.output = out₀ := by
   induction hlength : lhs.length + rhs.length using Nat.strong_induction_on
       generalizing lhs rhs borrow emitted inp₀ work₀ out₀ with
-  | h total ih =>
+  | ind total ih =>
     cases lhs with
     | nil =>
       cases rhs with

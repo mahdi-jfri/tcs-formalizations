@@ -8,6 +8,9 @@ module
 public import Cslib.Computability.Machines.Turing.MultiTape.Deterministic
 public import Complexitylib.Models.TuringMachine
 public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Simulating CSLib multi-tape machines on Complexitylib machines
@@ -193,7 +196,7 @@ variable {k : ℕ} {S : Type}
 
 /-- The simulator's transition function. Every direction is passed through
 `Dir3.guard`, so heads on `▷` always move right. -/
-def δ (M : MultiTapeTM k Bool S) (q : St k S) (i : Γ) (w : Fin k → Γ) (o : Γ) :
+noncomputable def δ (M : MultiTapeTM k Bool S) (q : St k S) (i : Γ) (w : Fin k → Γ) (o : Γ) :
     St k S × (Fin k → Γw) × Γw × Dir3 × (Fin k → Dir3) × Dir3 :=
   match q with
   | .init =>
@@ -225,7 +228,7 @@ theorem Dir3.guard_start (d : Dir3) : Dir3.guard Γ.start d = .right := by
 
 /-- The Complexitylib machine simulating the binary CSLib machine `M`, with one
 folded work tape per CSLib work tape. -/
-def toTM [DecidableEq S] [Fintype S] (M : MultiTapeTM k Bool S) : TM k where
+noncomputable def toTM [DecidableEq S] [Fintype S] (M : MultiTapeTM k Bool S) : TM k where
   Q := St k S
   qstart := .init
   qhalt := .halt

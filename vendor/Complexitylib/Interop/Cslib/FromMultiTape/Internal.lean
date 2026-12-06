@@ -41,9 +41,9 @@ theorem fold_injective : Function.Injective fold := by
 
 /-- Every cell past the left end is a folded cell. -/
 theorem exists_fold_eq {n : ℕ} (hn : 1 ≤ n) : ∃ z, fold z = n := by
-  rcases Nat.even_or_odd n with ⟨m, hm⟩ | ⟨m, hm⟩
-  · exact ⟨-(m : ℤ), by unfold fold; split <;> omega⟩
-  · exact ⟨(m : ℤ), by unfold fold; split <;> omega⟩
+  rcases Nat.mod_two_eq_zero_or_one n with hm | hm
+  · exact ⟨-((n / 2 : ℕ) : ℤ), by unfold fold; split <;> omega⟩
+  · exact ⟨((n / 2 : ℕ) : ℤ), by unfold fold; split <;> omega⟩
 
 /-- Encoded cells are never `▷`. -/
 @[simp] theorem enc_ne_start (c : Option Bool) : enc c ≠ Γ.start := by
@@ -409,7 +409,8 @@ theorem cslib_step_eq (M : Turing.MultiTapeTM k Bool S) {x : List Bool}
         output := d.output ++ (M.tr q d.inputSymbol d.workTapeSymbols).output.toList } := by
   obtain ⟨state, inputPos, workTapes, workTapePos, output⟩ := d
   cases h
-  simp only [Turing.MultiTapeTM.step, Turing.Action.apply]
+  rw [Turing.MultiTapeTM.step_of_state rfl]
+  simp only [Turing.Action.apply]
   congr 1
   funext i
   cases ((M.tr q _ _).workTapes i).1 <;> rfl
@@ -536,11 +537,19 @@ theorem toTM_computes_output [DecidableEq S] [Fintype S] (M : Turing.MultiTapeTM
     {x y : List Bool} {t s : ℕ} (hc : M.ComputesInTimeAndSpace x y t s) :
     ∃ c' T, T ≤ 3 * t ∧ (toTM M).reachesIn T ((toTM M).initCfg x) c' ∧
       (toTM M).halted c' ∧ c'.output.HasOutput y := by
-  obtain ⟨u, hu, hun, hmin⟩ := Turing.MultiTapeTM.exists_haltsAt (tm := M) (cfg := initD M x) hc.1
-  obtain ⟨v, rfl⟩ : ∃ v, u = v + 1 := by
+  classical
+  have hhalted : (M.runFrom (initD M x) t).state = none :=
+    hc.2.1 (Turing.MultiTapeNTM.ComputationPath.ofDeterministic M x t) le_rfl
+  have hex : ∃ u, (M.runFrom (initD M x) u).state = none := ⟨t, hhalted⟩
+  let u := Nat.find hex
+  have hu : u ≤ t := Nat.find_min' hex hhalted
+  have hun : (M.runFrom (initD M x) u).state = none := Nat.find_spec hex
+  have hmin : ∀ w < u, (M.runFrom (initD M x) w).state ≠ none := fun w hw => Nat.find_min hex hw
+  obtain ⟨v, hv⟩ : ∃ v, u = v + 1 := by
     rcases u with _ | v
     · exact absurd hun (by simp [Turing.MultiTapeTM.runFrom])
     · exact ⟨v, rfl⟩
+  rw [hv] at hu hun hmin
   obtain ⟨c, q, hr, hs, hq, hcs⟩ := sim_run M x v (hmin v (by lia))
   have hsucc : M.runFrom (initD M x) (v + 1) = M.step (M.runFrom (initD M x) v) :=
     Function.iterate_succ_apply' _ _ _
@@ -549,7 +558,11 @@ theorem toTM_computes_output [DecidableEq S] [Fintype S] (M : Turing.MultiTapeTM
     have := hun; rw [hsucc, cslib_step_eq M hq] at this; exact this
   obtain ⟨c', hr', hst, hout⟩ := hs.step_halt hq hcs ha
   have hfin : (M.step (M.runFrom (initD M x) v)).output = y := by
-    rw [← hsucc, ← M.runFrom_eq_of_halt _ hu hun]; exact hc.2.1
+    obtain ⟨u₀, hu₀, hout₀⟩ := hc.1
+    rw [← hsucc]
+    rcases le_total (v + 1) u₀ with hle | hle
+    · rw [← M.runFrom_eq_of_halt _ hle hun]; exact hout₀
+    · rw [M.runFrom_eq_of_halt _ hle hu₀]; exact hout₀
   rw [hfin] at hout
   exact ⟨c', 3 * v + 1 + 1, by lia, TM.reachesIn_trans _ hr hr', hst, hout.hasOutput⟩
 
@@ -563,10 +576,9 @@ theorem toTM_decides [DecidableEq S] [Fintype S] (M : Turing.MultiTapeTM k Bool 
     ∃ c' T, T ≤ 3 * t x ∧ (toTM M).reachesIn T ((toTM M).initCfg x) c' ∧
       (toTM M).halted c' ∧ (x ∈ L → c'.output.cells 1 = Γ.one) ∧
       (x ∉ L → c'.output.cells 1 = Γ.zero) := by
-  obtain ⟨t', ht', s', -, hc⟩ := hM x
-  obtain ⟨c', T, hT, hr, hh, hout⟩ := toTM_computes_output M hc
+  obtain ⟨c', T, hT, hr, hh, hout⟩ := toTM_computes_output M (hM x)
   have h1 := hout.1 0 (by simp)
-  refine ⟨c', T, hT.trans (Nat.mul_le_mul_left 3 ht'), hr, hh, fun hx => ?_,
+  refine ⟨c', T, hT, hr, hh, fun hx => ?_,
     fun hx => ?_⟩
   · rw [h1]; simp [Turing.MultiTapeTM.indicator, hx, Γ.ofBool]
   · rw [h1]; simp [Turing.MultiTapeTM.indicator, hx, Γ.ofBool]

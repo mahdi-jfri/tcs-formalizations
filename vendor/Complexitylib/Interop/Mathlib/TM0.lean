@@ -31,8 +31,8 @@ theorem BinaryMachine.computes_cslib (M : BinaryMachine) {input output : List Bo
     (h : M.OutputsWithin input output time) :
     (machine M).ComputesInTimeAndSpace input output
       (2 * input.length + time + output.length + 4)
-      ((machine M).spaceUsed ((machine M).initCfg input)
-        (2 * input.length + time + output.length + 4)) :=
+      (Turing.MultiTapeNTM.RunPath.ofDeterministic (machine M) ((machine M).initCfg input)
+        (2 * input.length + time + output.length + 4)).space :=
   computes_proof M h
 
 /-- Polynomial source time and complete output length give canonical `FP` membership. -/
@@ -44,11 +44,13 @@ theorem BinaryMachine.mem_FP {M : BinaryMachine} {f : List Bool → List Bool}
     2 * input.length + p.eval input.length + (f input).length + 4
   refine mem_FP_of_computableInTimeAndSpace
     (p := Polynomial.C 2 * Polynomial.X + p + q + Polynomial.C 4)
-    (s := fun input => (machine M).spaceUsed ((machine M).initCfg input) (time input))
+    (s := fun input => (Turing.MultiTapeNTM.RunPath.ofDeterministic (machine M)
+      ((machine M).initCfg input) (time input)).space)
     ⟨_, Control M.State, inferInstance, machine M, ?_⟩
   intro input
-  refine ⟨time input, ?_, _, le_rfl, M.computes_cslib (h input)⟩
-  simp only [time, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
+  have hc := M.computes_cslib (h input)
+  refine ⟨hc.1, hc.2.1.mono ?_, hc.2.2⟩
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
   exact Nat.add_le_add_right (Nat.add_le_add_left (hlen input) _) 4
 
 end Complexity.MathlibTM0

@@ -52,8 +52,8 @@ lemma Sim.step {M : BinaryMachine} {input : List Bool} {c c' : M.Config}
       rcases out with ⟨q, stmt⟩
       simp only [Turing.TM0.step, hcode, Option.map_some, Option.some.injEq] at hs
       subst c'
-      rw [Turing.MultiTapeTM.step_apply_of_state h.state]
-      simp only [machine, runAction, h.read, hcode]
+      rw [Turing.MultiTapeTM.step_of_state h.state]
+      simp only [machine, Turing.MultiTapeTM.tr_ofTr, runAction, h.read, hcode]
       cases stmt with
       | move dir =>
           refine ⟨rfl, ?_, ?_⟩

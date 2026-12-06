@@ -56,9 +56,7 @@ theorem FromMultiTape.toTM_computesInTime {k : ℕ} {S : Type} [DecidableEq S] [
       (Function.Embedding.refl _) f (fun x => t x.length) s) :
     (FromMultiTape.toTM M).ComputesInTime f (fun n => 3 * t n) := by
   intro x
-  obtain ⟨t', ht', s', _, hc⟩ := h x
-  obtain ⟨c', T, hT, hr, hh, hout⟩ := FromMultiTape.toTM_computes_output M hc
-  exact ⟨c', T, hT.trans (Nat.mul_le_mul_left 3 ht'), hr, hh, hout⟩
+  exact FromMultiTape.toTM_computes_output M (h x)
 
 /-- CSLib string computations transfer to the canonical machine model with time factor three. -/
 theorem computesInTime_of_computableInTimeAndSpace {f : List Bool → List Bool}

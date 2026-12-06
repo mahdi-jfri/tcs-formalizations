@@ -6,6 +6,7 @@ Authors: Samuel Schlesinger
 
 module
 public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
 public import Complexitylib.Circuits.Basis.Defs
 public import Complexitylib.Circuits.Typed.Defs
 

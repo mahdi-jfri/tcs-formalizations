@@ -37,8 +37,8 @@ lemma Sim.halt {M : BinaryMachine} {input : List Bool} {c : M.Config}
     Emitting M c.Tape [] ((machine M).step d) := by
   have hcode : M.code c.q c.Tape.head = none := by
     simpa [Turing.TM0.step] using hh
-  rw [Turing.MultiTapeTM.step_apply_of_state h.state]
-  simp only [machine, runAction, h.read, hcode]
+  rw [Turing.MultiTapeTM.step_of_state h.state]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, runAction, h.read, hcode]
   refine ⟨rfl, ?_, ?_⟩
   · simpa [idle, Turing.Action.apply] using h.output
   · intro i z
@@ -59,8 +59,8 @@ lemma Emitting.step_bit {M : BinaryMachine} {input : List Bool} {tape : Turing.T
     {d : Turing.Cfg (Fintype.card M.Alphabet) Bool (Control M.State) input}
     (h : Emitting M tape emitted d) {b : Bool} (hb : tape.head = M.bit b) :
     Emitting M (tape.move .right) (emitted ++ [b]) ((machine M).step d) := by
-  rw [Turing.MultiTapeTM.step_apply_of_state h.state]
-  simp only [machine, h.read, hb, M.readBit_bit]
+  rw [Turing.MultiTapeTM.step_of_state h.state]
+  simp only [machine, Turing.MultiTapeTM.tr_ofTr, h.read, hb, M.readBit_bit]
   refine ⟨rfl, ?_, ?_⟩
   · simp [Turing.Action.apply, h.output]
   · intro i z
@@ -74,8 +74,9 @@ lemma Emitting.step_blank {M : BinaryMachine} {input : List Bool}
     {d : Turing.Cfg (Fintype.card M.Alphabet) Bool (Control M.State) input}
     (h : Emitting M tape emitted d) (hb : tape.head = default) :
     ((machine M).step d).state = none ∧ ((machine M).step d).output = emitted := by
-  rw [Turing.MultiTapeTM.step_apply_of_state h.state]
-  simp [machine, h.read, hb, M.readBit_blank, idle, Turing.Action.apply, h.output]
+  rw [Turing.MultiTapeTM.step_of_state h.state]
+  simp [machine, Turing.MultiTapeTM.tr_ofTr, h.read, hb, M.readBit_blank, idle,
+    Turing.Action.apply, h.output]
 
 lemma Emitting.run {M : BinaryMachine} {input : List Bool} (output : List Bool)
     {tape : Turing.Tape M.Alphabet} {emitted : List Bool}
@@ -102,8 +103,8 @@ lemma computes_proof (M : BinaryMachine) {input output : List Bool} {time : ℕ}
     (h : M.OutputsWithin input output time) :
     (machine M).ComputesInTimeAndSpace input output
       (2 * input.length + time + output.length + 4)
-      ((machine M).spaceUsed ((machine M).initCfg input)
-        (2 * input.length + time + output.length + 4)) := by
+      (Turing.MultiTapeNTM.RunPath.ofDeterministic (machine M) ((machine M).initCfg input)
+        (2 * input.length + time + output.length + 4)).space := by
   obtain ⟨t, ht, c, hr, hh, ho⟩ := h
   have hs := (init_sim M input).run t hr
   rw [← runFrom_add] at hs
@@ -117,6 +118,14 @@ lemma computes_proof (M : BinaryMachine) {input output : List Bool} {time : ℕ}
   have heq := (machine M).runFrom_eq_of_halt ((machine M).initCfg input)
     (by lia : 2 * input.length + t + output.length + 4 ≤
       2 * input.length + time + output.length + 4) hy.1
-  exact ⟨by rw [heq]; exact hy.1, by rw [heq]; simpa using hy.2, rfl⟩
+  rw [Turing.MultiTapeTM.computesInTimeAndSpace_iff_exists_runPath]
+  refine ⟨Turing.MultiTapeNTM.RunPath.ofDeterministic (machine M) ((machine M).initCfg input)
+    (2 * input.length + time + output.length + 4), rfl, ?_, ?_, le_rfl, le_rfl⟩
+  · change ((machine M).runFrom ((machine M).initCfg input)
+      (2 * input.length + time + output.length + 4)).state = none
+    rw [heq]; exact hy.1
+  · change ((machine M).runFrom ((machine M).initCfg input)
+      (2 * input.length + time + output.length + 4)).output = output
+    rw [heq]; simpa using hy.2
 
 end Complexity.MathlibTM0

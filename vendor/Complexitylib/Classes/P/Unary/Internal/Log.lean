@@ -120,7 +120,7 @@ theorem pow_clog_le_mul_add_one (b n : ℕ) : b ^ Nat.clog b n ≤ b * n + 1 := 
       calc
         b ^ Nat.clog b n = b ^ (Nat.clog b n).pred * b := by
           rw [← pow_succ, exponent]
-        _ ≤ n * b := Nat.mul_le_mul_right b (Nat.pow_pred_clog_lt_self hb hn).le
+        _ ≤ n * b := Nat.mul_le_mul_right b (Nat.pow_pred_clog_lt_self b hn).le
         _ ≤ b * n + 1 := by simpa only [Nat.mul_comm] using Nat.le_succ (n * b)
     · rw [Nat.clog_of_right_le_one (Nat.le_of_not_gt hn), pow_zero]
       exact Nat.le_add_left 1 (b * n)
