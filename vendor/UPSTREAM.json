@@ -6,11 +6,11 @@
   "required_toolchain": "leanprover/lean4:v4.35.0-rc3",
   "mathlib_revision": "728a93eeff833da3173895bb0575752fdc24edb0",
   "cslib_revision": "311d27ad8458b61e9b7461fc83a480e4be97aef2",
-  "local_toolchain": "leanprover/lean4:v4.35.0-rc2",
-  "local_mathlib_revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "local_toolchain": "leanprover/lean4:v4.36.0",
+  "local_mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "license_path": "vendor/LICENSE",
   "license_sha256": "5969af59903baf143cdf101bac053f262c093847ab0efc43807ae81e19bdf190",
-  "integration_status": "Shared inventory of every unchanged Complexitylib and CSLib module vendored under vendor/. It merges the IPPSPACE inventory (238 Complexitylib modules, reviewed 2026-10-13), the Toda inventory (193 Complexitylib modules, reviewed 2026-10-14) and the PCP inventory (116 Complexitylib modules, reviewed 2026-10-18); every overlapping module has an identical checksum. All 295 Complexitylib and 8 CSLib modules build on the pinned local rc2 stack. scripts/check-upstream.py verifies every checksum and rejects duplicate, missing, or unrecorded vendor Lean files.",
+  "integration_status": "Shared inventory of the 295 Complexitylib modules vendored under vendor/. It merges the IPPSPACE inventory (238 Complexitylib modules, reviewed 2026-10-13), the Toda inventory (193 Complexitylib modules, reviewed 2026-10-14) and the PCP inventory (116 Complexitylib modules, reviewed 2026-10-18). CSLib is no longer vendored under vendor/; it is now the Lake dependency cslib at 22b39634cb3dc80d829683ad1f65c5680b722309. Of the 295 Complexitylib files, 283 are unchanged and the 12 listed with changes != \"none\" carry small compatibility fixes for Lean v4.36.0, Mathlib v4.36.0, and CSLib 22b3963 (each records its original upstream_sha256 and new sha256). scripts/check-upstream.py verifies every checksum and rejects duplicate, missing, or unrecorded vendor Lean files.",
   "consumers": {
     "IPPSPACE": {
       "modules": 238,
@@ -80,8 +80,9 @@
     {
       "upstream_path": "Complexitylib/Circuits/Basic.lean",
       "local_path": "vendor/Complexitylib/Circuits/Basic.lean",
-      "sha256": "eba7b04984e5600a7af021bc22f7a251c5f9a0279dec778d34bc579d3ce5aa1c",
-      "changes": "none"
+      "sha256": "9f041ab0011e5eb0252730e751a5b82d831e903e4ae296b39a2e32c07afe3914",
+      "changes": "Lean v4.36.0: import Mathlib.Order.ConditionallyCompleteLattice.WithTop for the InfSet and ConditionallyCompleteLinearOrder instances on WithTop Nat.",
+      "upstream_sha256": "eba7b04984e5600a7af021bc22f7a251c5f9a0279dec778d34bc579d3ce5aa1c"
     },
     {
       "upstream_path": "Complexitylib/Circuits/Basis/Defs.lean",
@@ -500,8 +501,9 @@
     {
       "upstream_path": "Complexitylib/Classes/P/Cobham/Internal/Simulate.lean",
       "local_path": "vendor/Complexitylib/Classes/P/Cobham/Internal/Simulate.lean",
-      "sha256": "b22281a99689cec04dc6f8e5d68992eccb9c00fcb0181072ae7d6e6b1117924c",
-      "changes": "none"
+      "sha256": "79712b71aba5fa0d8ebea18079f72a93c86527fe47db2a3c13f21508b26a534d",
+      "changes": "Lean v4.36.0: write f ∈ CobhamFP instead of CobhamFP f in computes_mem_CobhamFP because Set is no longer definitionally equal to a predicate.",
+      "upstream_sha256": "b22281a99689cec04dc6f8e5d68992eccb9c00fcb0181072ae7d6e6b1117924c"
     },
     {
       "upstream_path": "Complexitylib/Classes/P/Cobham/Internal/SndBlock.lean",
@@ -722,8 +724,9 @@
     {
       "upstream_path": "Complexitylib/Classes/P/Unary/Internal/Log.lean",
       "local_path": "vendor/Complexitylib/Classes/P/Unary/Internal/Log.lean",
-      "sha256": "386fd5ca053dbe635cd376f98d783782b8e81796e80296afa64b36cfbceeac91",
-      "changes": "none"
+      "sha256": "0ad09c0005befe76a8a169d3c9db4f6cce0d2085d0f9cdae63b2244cf4eb46d8",
+      "changes": "Lean v4.36.0: pass the explicit base b instead of hb to Nat.pow_pred_clog_lt_self.",
+      "upstream_sha256": "386fd5ca053dbe635cd376f98d783782b8e81796e80296afa64b36cfbceeac91"
     },
     {
       "upstream_path": "Complexitylib/Classes/P/UnaryLength.lean",
@@ -848,32 +851,37 @@
     {
       "upstream_path": "Complexitylib/Interop/Cslib/FromMultiTape.lean",
       "local_path": "vendor/Complexitylib/Interop/Cslib/FromMultiTape.lean",
-      "sha256": "d89ebf2799b659b2a81615ad93d18e18229782f96f73d851871b3ea4e68b7ca2",
-      "changes": "none"
+      "sha256": "710713e150d3b60f876cb8f0e6e897b3842da3ea12fbf2747f742458fe4fdb82",
+      "changes": "CSLib 22b3963: adapt FromMultiTape.toTM_computesInTime to the non-existential ComputesFunInTimeAndSpace definition.",
+      "upstream_sha256": "d89ebf2799b659b2a81615ad93d18e18229782f96f73d851871b3ea4e68b7ca2"
     },
     {
       "upstream_path": "Complexitylib/Interop/Cslib/FromMultiTape/Defs.lean",
       "local_path": "vendor/Complexitylib/Interop/Cslib/FromMultiTape/Defs.lean",
-      "sha256": "75d6f7209634fa38125d9cf35f05101d369800c62c2b5ec02e92cc0cc979be80",
-      "changes": "none"
+      "sha256": "b28b18838b21beba9424e8466c1e88e47a1ac062aad0e3ecbc4a6b56b58e332a",
+      "changes": "Lean v4.36.0 / CSLib 22b3963: import Fintype Sum/Prod/Pi instances and mark δ and toTM noncomputable because Turing.MultiTapeTM.tr is now noncomputable.",
+      "upstream_sha256": "75d6f7209634fa38125d9cf35f05101d369800c62c2b5ec02e92cc0cc979be80"
     },
     {
       "upstream_path": "Complexitylib/Interop/Cslib/FromMultiTape/Internal.lean",
       "local_path": "vendor/Complexitylib/Interop/Cslib/FromMultiTape/Internal.lean",
-      "sha256": "665cb37400fc992835f291e0f8a08827e0c7e33c34b7fec0f2a2b5fe7ce4571e",
-      "changes": "none"
+      "sha256": "8d62ebde1888143083dfb8c6d0922386b9e02581d06b8d996fbe33a29ffa8645",
+      "changes": "Lean v4.36.0 / CSLib 22b3963: replace Nat.even_or_odd with Nat.mod_two_eq_zero_or_one, use MultiTapeTM.step_of_state, and adapt toTM_computes_output and toTM_decides to CSLib's RunsInTime-based ComputesInTimeAndSpace.",
+      "upstream_sha256": "665cb37400fc992835f291e0f8a08827e0c7e33c34b7fec0f2a2b5fe7ce4571e"
     },
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0.lean",
       "local_path": "vendor/Complexitylib/Interop/Mathlib/TM0.lean",
-      "sha256": "a9bd4606c4e72ccecb5f521ecd11d3e60268d3727443e91f317de5714be31a27",
-      "changes": "none"
+      "sha256": "78bb062463e805e62b088afb624a1068167b1aaa531b38605152544f55e90d19",
+      "changes": "CSLib 22b3963: replace MultiTapeTM.spaceUsed with RunPath.ofDeterministic.space in BinaryMachine.computes_cslib and adapt BinaryMachine.mem_FP to the updated ComputesInTimeAndSpace.",
+      "upstream_sha256": "a9bd4606c4e72ccecb5f521ecd11d3e60268d3727443e91f317de5714be31a27"
     },
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0/Defs.lean",
       "local_path": "vendor/Complexitylib/Interop/Mathlib/TM0/Defs.lean",
-      "sha256": "11da96625add465daa0dc8feb51881beacc0222e98c776e4a19a279a23a2a468",
-      "changes": "none"
+      "sha256": "50c780b7f7d846f47a4a55c108293d6d5f089edace1c2bc67f0d8d7b62d01375",
+      "changes": "Lean v4.36.0 / CSLib 22b3963: import Mathlib.Data.Fintype.Sum and construct machine via Turing.MultiTapeTM.ofTr.",
+      "upstream_sha256": "11da96625add465daa0dc8feb51881beacc0222e98c776e4a19a279a23a2a468"
     },
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0/Guard.lean",
@@ -896,20 +904,23 @@
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0/Internal/Initialization.lean",
       "local_path": "vendor/Complexitylib/Interop/Mathlib/TM0/Internal/Initialization.lean",
-      "sha256": "8963ee896e3256fdd30a55ff7169346f0f2a554935ae5e71deeea1c9ab01765f",
-      "changes": "none"
+      "sha256": "13999d163770a0680771b22ee2e8252017d838acdde18a75bed3f2f966e66942",
+      "changes": "CSLib 22b3963: use Turing.MultiTapeNTM.initCfg, Turing.MultiTapeTM.step_of_state, and tr_ofTr.",
+      "upstream_sha256": "8963ee896e3256fdd30a55ff7169346f0f2a554935ae5e71deeea1c9ab01765f"
     },
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0/Internal/Output.lean",
       "local_path": "vendor/Complexitylib/Interop/Mathlib/TM0/Internal/Output.lean",
-      "sha256": "85a840a5826b28e7c247fe18d44c4694d3e9e0eb60602595258da3fee23699ad",
-      "changes": "none"
+      "sha256": "090370bd71eca63d14b4b5fa694f8811068f70f02d84ea352a492b49670dc81b",
+      "changes": "CSLib 22b3963: use MultiTapeTM.step_of_state, tr_ofTr, RunPath.ofDeterministic.space (replacing spaceUsed), and computesInTimeAndSpace_iff_exists_runPath.",
+      "upstream_sha256": "85a840a5826b28e7c247fe18d44c4694d3e9e0eb60602595258da3fee23699ad"
     },
     {
       "upstream_path": "Complexitylib/Interop/Mathlib/TM0/Internal/Simulation.lean",
       "local_path": "vendor/Complexitylib/Interop/Mathlib/TM0/Internal/Simulation.lean",
-      "sha256": "38bea8b119f5258d7ac8aa2e55b9f2f775ac208076ad97d883d406a2e3d55bf9",
-      "changes": "none"
+      "sha256": "b9c215d4a5045ba2352fc01951cf2c074d38fd2f530259baab9696c0c6c43a44",
+      "changes": "CSLib 22b3963: use Turing.MultiTapeTM.step_of_state and tr_ofTr in Sim.step.",
+      "upstream_sha256": "38bea8b119f5258d7ac8aa2e55b9f2f775ac208076ad97d883d406a2e3d55bf9"
     },
     {
       "upstream_path": "Complexitylib/Interop/SymbolTracks.lean",
@@ -1442,8 +1453,9 @@
     {
       "upstream_path": "Complexitylib/Models/TuringMachine/Subroutines/BinaryRippleSub/Internal/Scan.lean",
       "local_path": "vendor/Complexitylib/Models/TuringMachine/Subroutines/BinaryRippleSub/Internal/Scan.lean",
-      "sha256": "453897dddfbe5ef7d1a1921f7954a7ab136fb9717f9609d63d2a1d9307dde235",
-      "changes": "none"
+      "sha256": "4d958aab481d8100a2764d42b8ccc7ee47969d7406ebb596c0d710e090b91fbe",
+      "changes": "Lean v4.36.0: rename the induction case h of Nat.strong_induction_on to ind.",
+      "upstream_sha256": "453897dddfbe5ef7d1a1921f7954a7ab136fb9717f9609d63d2a1d9307dde235"
     },
     {
       "upstream_path": "Complexitylib/Models/TuringMachine/Subroutines/BinaryRippleSub/Internal/Sem.lean",
@@ -1830,64 +1842,5 @@
       "changes": "none"
     }
   ],
-  "external_snapshots": [
-    {
-      "repository": "https://github.com/leanprover/cslib",
-      "revision": "311d27ad8458b61e9b7461fc83a480e4be97aef2",
-      "retrieved_from": "GitHub source views at the pinned revision, preserving source text and terminal LF",
-      "vendored_files": [
-        {
-          "upstream_path": "Cslib/Computability/Circuit/Signature.lean",
-          "local_path": "vendor/Cslib/Computability/Circuit/Signature.lean",
-          "sha256": "041d67e34ca6f9976b4588ad34810d790dc3afd39bfc67fce6c1bfef528d2148",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Computability/Machines/Turing/MultiTape/Configuration.lean",
-          "local_path": "vendor/Cslib/Computability/Machines/Turing/MultiTape/Configuration.lean",
-          "sha256": "4ec2366272fe5ae42b53a5cb950bb40eac31d0ec12d8d04a2597d76a70f9a734",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Computability/Machines/Turing/MultiTape/Deterministic.lean",
-          "local_path": "vendor/Cslib/Computability/Machines/Turing/MultiTape/Deterministic.lean",
-          "sha256": "1b8a859af2fe1831ed92f8d97b123cf2f4d30d3a0f52a6c0cda1f669501cb6b1",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Foundations/Data/List/IsChainFromTo.lean",
-          "local_path": "vendor/Cslib/Foundations/Data/List/IsChainFromTo.lean",
-          "sha256": "3c669bcdda6e1f547bded9ed770ef3b04b51f14c4a1fcd7770cb0305978de443",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Foundations/Lint/Basic.lean",
-          "local_path": "vendor/Cslib/Foundations/Lint/Basic.lean",
-          "sha256": "b92bb7aac662d4bea332126949702b17563cbaa833826646b7fad8265a087cfa",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Foundations/Relation/RelatesInSteps.lean",
-          "local_path": "vendor/Cslib/Foundations/Relation/RelatesInSteps.lean",
-          "sha256": "1c6566f04bd88d1bbad15705b6dd7386c6a397903a8286d9c856ab569cf0c0b3",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Init.lean",
-          "local_path": "vendor/Cslib/Init.lean",
-          "sha256": "e453b900baa1938e94b02c562254de2ab2240611e3f23410f8c35dde0f419b0b",
-          "changes": "none"
-        },
-        {
-          "upstream_path": "Cslib/Tactic/GrindAttrs.lean",
-          "local_path": "vendor/Cslib/Tactic/GrindAttrs.lean",
-          "sha256": "039da177090845a88b3a3cc7697f76f33369406a27531cfebfca92518b3b3b9c",
-          "changes": "none"
-        }
-      ],
-      "license_path": "vendor/LICENSE-CSLib",
-      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-      "note": "Apache-2.0 license text copied from the CSLib source snapshot. IPPSPACE and Toda import the circuit signature, Init, Lint.Basic and GrindAttrs modules. PCP imports the last three together with the multitape Turing machine Configuration and Deterministic modules, IsChainFromTo and RelatesInSteps."
-    }
-  ]
+  "local_cslib_dependency": "https://github.com/leanprover/cslib @ 22b39634cb3dc80d829683ad1f65c5680b722309 (Lake package requirement)"
 }

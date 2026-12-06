@@ -1,6 +1,6 @@
 # Vendored sources
 
-This directory contains unchanged Apache-2.0 source snapshots:
+This directory contains the Apache-2.0 source snapshot of Complexitylib:
 
 - **295 Complexitylib modules** from
   `add0aca8ee0d71e68969f2cb45cf91554a50f787`: QBF syntax, actual machine/time/space
@@ -9,28 +9,29 @@ This directory contains unchanged Apache-2.0 source snapshots:
   interop, runtime closure proofs, and the complete imported proof of
   `IP_subset_PSPACE`. IPPSPACE imports 238 of these modules, Toda 193 and PCP
   116; 175 are shared by IPPSPACE and Toda, and 39 are used only by PCP.
-- **8 CSLib modules** from `311d27ad8458b61e9b7461fc83a480e4be97aef2`: the circuit
-  signature and its initialization, lint, and grind-attribute dependencies, used
-  by IPPSPACE and Toda; and the deterministic multitape Turing machine model with
-  its step-relation and chain dependencies, used by PCP.
+  283 files are unchanged; the 12 files listed in [UPSTREAM.json](UPSTREAM.json)
+  with `changes != "none"` carry small compatibility fixes for Lean `v4.36.0`,
+  Mathlib `v4.36.0`, and CSLib `22b3963` (each records both its original
+  `upstream_sha256` and its current `sha256`).
+- **CSLib is no longer vendored here.** It is now required directly as the Lake
+  dependency `cslib` at `22b39634cb3dc80d829683ad1f65c5680b722309`
+  (`https://github.com/leanprover/cslib`).
 
-Original copyright, author headers, imports, and module names are preserved.
-See [LICENSE](LICENSE) (Complexitylib), [LICENSE-CSLib](LICENSE-CSLib),
-[UPSTREAM.json](UPSTREAM.json), the
+Original copyright, author headers, and module names are preserved.
+See [LICENSE](LICENSE) (Complexitylib), [UPSTREAM.json](UPSTREAM.json), the
 [IPPSPACE upstream notes](../docs/ip-pspace/UPSTREAM.md), the
 [Toda foundations audit](../docs/toda/FOUNDATIONS.md), and the
-[PCP guide](../docs/pcp/README.md) for attribution, exact
-inventories, retrieval provenance, and checksums. Run
-`python3 scripts/check-upstream.py` from the repository root to verify
-unchanged contents and reject missing, duplicate, or unrecorded Lean files.
+[PCP guide](../docs/pcp/README.md) for attribution, exact inventories,
+retrieval provenance, and checksums. Run `python3 scripts/check-upstream.py`
+from the repository root to verify every checksum, require `upstream_sha256`
+and a change note on every modified file, and reject missing, duplicate, or
+unrecorded Lean files.
 
-The 260 files used by IPPSPACE and Toda built unchanged against the same pinned
-toolchain in the standalone IP = PSPACE and Toda projects, and all 303 files
-build unchanged during local monorepo integration checks. The snapshot covers the dependencies of the final theorems, without
-claiming compatibility of the entire upstream repository. No neighboring cache or
+The snapshot covers the dependencies of the final theorems, without claiming
+compatibility of the entire upstream repository. No neighboring cache or
 temporary checkout is needed by the build.
 
-Do not edit these snapshots. New proofs belong in `IPPSPACE/`, `Toda/` or `PCP/`. The
-source module names allow a full package dependency to replace them later. Each
-component's axiom audit covers every declaration originating in all imported
-Complexitylib and CSLib modules, including private and generated declarations.
+Do not add new proofs to `vendor/`. New proofs belong in `IPPSPACE/`, `Toda/`
+or `PCP/`. Each component's axiom audit covers every declaration originating in
+all imported Complexitylib and CSLib modules, including private and generated
+declarations.

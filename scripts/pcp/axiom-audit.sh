@@ -19,12 +19,14 @@ expected = {'PCP'} | {'.'.join(p.with_suffix('').parts) for p in Path('PCP').rgl
 vendor = {'.'.join(p.relative_to('vendor').with_suffix('').parts)
           for p in Path('vendor').rglob('*.lean')}
 seen_pcp = {m for m in seen if m == 'PCP' or m.startswith('PCP.')}
-seen_vendor = seen - seen_pcp
+seen_cslib = {m for m in seen if m == 'Cslib' or m.startswith('Cslib.')}
+seen_vendor = seen - seen_pcp - seen_cslib
 missing, extra = expected - seen_pcp, seen_pcp - expected
 unknown = seen_vendor - vendor
 if missing or extra or unknown:
     raise SystemExit(f'Module coverage mismatch: missing={sorted(missing)}, '
                      f'extra={sorted(extra)}, unknown vendor={sorted(unknown)}')
-print(f'All {len(expected)} PCP modules and the {len(seen_vendor)} imported vendored '
-      'modules are covered by the root import.')
+print(f'All {len(expected)} PCP modules, the {len(seen_vendor)} imported vendored '
+      f'Complexitylib modules, and the {len(seen_cslib)} imported CSLib package modules '
+      'are covered by the root import.')
 PY
