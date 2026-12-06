@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGPolygonCore
-import TSPGap.Components
+module
+
+public import TSPGap.BGPolygonCore
+public import TSPGap.Components
 
 /-!
 # Augmenting a component by unions of its atoms
@@ -26,6 +28,8 @@ BG08 core do the same work *without* a contraction layer (`audits/qa/q17`):
   `P.out i`), `mem_iff_atomOf_subset` (membership in a union of atoms), and the traces of a
   single atom and of a co-atom (`card_outsideIn_le_one`, `card_outsideIn_ge`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

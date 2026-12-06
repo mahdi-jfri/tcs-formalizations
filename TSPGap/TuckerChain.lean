@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerForbidden
+module
+
+public import TSPGap.TuckerForbidden
 
 /-!
 # Indexed chains in a set family
@@ -28,6 +30,8 @@ length `n` together with elements `q 0, …, q n` of `O` and sets `r 1, …, r n
   of length at least six (an `MI` configuration) or its two neighbours have a common
   neighbour there.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

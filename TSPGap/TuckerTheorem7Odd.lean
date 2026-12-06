@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerTheorem7Even
+module
+
+public import TSPGap.TuckerTheorem7Even
 
 /-!
 # Tucker's Theorem 7: the odd case
@@ -21,6 +23,8 @@ carries a Tucker configuration:
 * Case 3 (both on `R`): with `u` nearer `y`, `MIV` (`w` on `R`), `MIII`/`MI` (`w ∋ x`), or a
   contradiction; with `v` nearer `y`, `P` runs through `v`, a cross edge.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

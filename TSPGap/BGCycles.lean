@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerInducedCycles
+module
+
+public import TSPGap.TuckerInducedCycles
 
 /-!
 # The Benczúr–Goemans polygon core, I: cycles, BG08 Lemmas 11–12, Proposition 10
@@ -29,6 +31,8 @@ of subsets of `Fin n` with a connected cross graph and no 3-cycle or comb.
 * `lemma12` (BG08 Lemma 12) and `exists_outside_mem` (BG08 Proposition 10): every member
   contains an outside element.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

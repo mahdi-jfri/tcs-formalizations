@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerTheorem7Odd
+module
+
+public import TSPGap.TuckerTheorem7Odd
 
 /-!
 # Tucker's Theorem 7, assembled
@@ -15,6 +17,8 @@ discharges the hypothesis `MinimalTriplePattern α` of `TuckerForbidden.lean`, a
 Theorem 6 gives Tucker's sufficiency theorem unconditionally: a Tucker-free family has the
 consecutive-ones property.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

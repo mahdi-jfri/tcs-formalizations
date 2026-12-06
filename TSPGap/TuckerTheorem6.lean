@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerRotation
+module
+
+public import TSPGap.TuckerRotation
 
 /-!
 # Tucker's Theorem 6: the final order, and the core step
@@ -21,6 +23,8 @@ suffix of the first block and a prefix of the second (`exists_c1pList_of_claim`)
 With the claim (`claimHolds`) this discharges the core step (`coreStep`), and
 `exists_c1pList_of_no_asteroidal'` is Tucker's Theorem 6 without hypotheses.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

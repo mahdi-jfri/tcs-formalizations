@@ -3,13 +3,15 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
-import TSPGap.TreeDist
-import TSPGap.Polygon
-import TSPGap.Components
-import TSPGap.Rooted
-import TSPGap.PolygonOutsideInjective
-import TSPGap.PolygonAlmostDiagonalCrossing
+module
+
+public import TSPGap.Basic
+public import TSPGap.TreeDist
+public import TSPGap.Polygon
+public import TSPGap.Components
+public import TSPGap.Rooted
+public import TSPGap.PolygonOutsideInjective
+public import TSPGap.PolygonAlmostDiagonalCrossing
 
 /-!
 # Black boxes: **none left** (2026-09-11)
@@ -76,6 +78,8 @@ The history, with the module that discharges each:
 
 No `sorry` remains in this file, nor anywhere else in the repository.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

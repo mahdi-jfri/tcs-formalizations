@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerTheorem7Tools
+module
+
+public import TSPGap.TuckerTheorem7Tools
 
 /-!
 # Tucker's Theorem 7: the length-two case and the even case
@@ -21,6 +23,8 @@ that such a setup carries a Tucker configuration:
   Tucker's analysis of the neighbourhood of `v` on `R` gives `MI` or `MV`;
 * otherwise Tucker's Cases 1–3 by the position of `u`, `v` relative to `R`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

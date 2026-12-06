@@ -1,6 +1,8 @@
-import TSPGap.Polygon
-import TSPGap.BlackBoxes
-import TSPGap.PolygonRootedExistence
+module
+
+public import TSPGap.Polygon
+public import TSPGap.BlackBoxes
+public import TSPGap.PolygonRootedExistence
 
 /-!
 # Quantifying over polygons: the polygon family, and KKO22 Fact 4.9
@@ -24,6 +26,8 @@ endpoints of the distinguished edge `e₀`, and the proof turns on exactly that.
 So `PolygonFamily` is indexed by a `RootEdge` and carries `root_eq`.  This is
 the second place the `e₀` layer has proved load-bearing rather than cosmetic.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

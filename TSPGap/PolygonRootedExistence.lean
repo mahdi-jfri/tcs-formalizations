@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGPolygonCore
+module
+
+public import TSPGap.BGPolygonCore
 
 /-!
 # The polygon of a rooted crossing component
@@ -17,6 +19,8 @@ crossing, which is all the BG08 core needs.
 
 The statement is unchanged from the box, so `PolygonFamily.lean` consumes it as before.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

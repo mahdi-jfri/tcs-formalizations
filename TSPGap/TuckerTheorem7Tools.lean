@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerTheorem7Setup
+module
+
+public import TSPGap.TuckerTheorem7Setup
 
 /-!
 # Tucker's Theorem 7: tools for the case analysis
@@ -14,6 +16,8 @@ import TSPGap.TuckerTheorem7Setup
 * a set meeting an induced chain in a non-interval closes an `MI` cycle (`interval_or_MI`);
 * the configurations `MII`, `MIII`, `MIV`, `MV` from explicit data.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

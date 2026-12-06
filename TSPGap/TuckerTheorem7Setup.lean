@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerChain
+module
+
+public import TSPGap.TuckerChain
 
 /-!
 # Tucker's Theorem 7: the normalized minimal triple
@@ -26,6 +28,8 @@ normalized data with its `y ↔ z` symmetry `Setup.swap`, and the first facts: t
 induced, the avoided point is not on its path, the common prefix ends strictly before both
 paths do, and the next vertices differ.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

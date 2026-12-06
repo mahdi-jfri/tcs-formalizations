@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGAugmentedFamily
+module
+
+public import TSPGap.BGAugmentedFamily
 
 /-!
 # KKO22 Lemma 4.23: a near-minimum union of atoms is determined by its outside atoms
@@ -21,6 +23,8 @@ family.  The degenerate shapes — a single atom, or the complement of one — a
 counting: a member crossing something has between `2` and `m - 2` outside atoms
 (`trace_bounds_of_cross`), a single atom at most one, and a co-atom at least `m - 1`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset BG

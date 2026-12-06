@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerArrangementCore
+module
+
+public import TSPGap.TuckerArrangementCore
 
 /-!
 # The rotation claim of Tucker's Theorem 6
@@ -23,6 +25,8 @@ rotation, in the corrected form recorded in `TUCKER_DESIGN.md`:
 * the **transfer** step: the property "`q` meets every path to `c'`" passes from `x` to the
   left end `x'` of an order of `G − c'` (`not_avoidChain_of_transfer`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.SubdivisionPacking
-import TSPGap.BlackBoxes
+module
+
+public import TSPGap.SubdivisionPacking
+public import TSPGap.BlackBoxes
 
 /-!
 # The Edmonds–Johnson `O`-join bound
@@ -34,6 +36,8 @@ are `cutEdges`, its degrees `degIn`, and an even `O` has an `O`-join (`exists_jo
 up `O`).  Empty `O` (the empty join), zero costs, and zero coordinates of `y` need no
 special treatment.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGIntersections
-import TSPGap.TuckerTheorem7
+module
+
+public import TSPGap.BGIntersections
+public import TSPGap.TuckerTheorem7
 
 /-!
 # The Benczúr–Goemans polygon core, III: the representation
@@ -29,6 +31,8 @@ The construction:
 * `arc_injective` is BG08 Propositions 15 and 20 (`eq_of_same_trace`) and `arcs_ne_univ` is
   KKO22 Fact 4.8, proved from Corollary 14 and Proposition 20 (`not_cover`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

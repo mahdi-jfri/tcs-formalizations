@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerTheorem6
+module
+
+public import TSPGap.TuckerTheorem6
 
 /-!
 # Tucker's Theorem 7: minimal asteroidal triples are the five patterns
@@ -20,6 +22,8 @@ by the case analysis of Tucker's proof), and the compositions: Tucker-free famil
 asteroidal triple (`no_asteroidal_of_tuckerFree`), hence a consecutive-ones order
 (`hasConsecutiveOnes_of_tuckerFree'`, Tucker's Theorem 6).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

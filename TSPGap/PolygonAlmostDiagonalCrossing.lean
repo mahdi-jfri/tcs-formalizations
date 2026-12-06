@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGAugmentedFamily
+module
+
+public import TSPGap.BGAugmentedFamily
 
 /-!
 # KKO22 Fact 4.26: crossing almost diagonal cuts have crossing arcs
@@ -19,6 +21,8 @@ component (`exists_cross_of_union_atoms`), the augmented family
 Corollary 14 four times (`outside_regions`) puts an outside element — outside for `𝒞` as
 well — in each of the four regions; their atoms are indices in the four regions of the arcs.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

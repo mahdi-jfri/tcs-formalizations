@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BlackBoxes
-import TSPGap.ExcludedCycles
+module
+
+public import TSPGap.BlackBoxes
+public import TSPGap.ExcludedCycles
 
 /-!
 # Inside atoms and the separation lemma (KKO22 §4.3–4.4)
@@ -32,6 +34,8 @@ leftmost lies in `S ∩ L` but not `R` (crossing sides are exclusive), the
 rightmost in `S ∩ R` but not `L` (the arc lemmas
 `last_mem_arcSet_of_not_subset` / `last_notMem_arcSet_of_crossing`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

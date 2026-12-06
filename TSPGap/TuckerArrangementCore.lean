@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerArrangement
+module
+
+public import TSPGap.TuckerArrangement
 
 /-!
 # The core step of Tucker's Theorem 6: distances, diameter points, Lemmas 2 and 4
@@ -16,6 +18,8 @@ diameter point keeps the elements mutually reachable, provided every set has at 
 elements of `O` (`isConnected_erase_of_diameterPoint`).  Lemma 5, the rotation claim and the
 final order follow in the next tranche, which will discharge `CoreStep α`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

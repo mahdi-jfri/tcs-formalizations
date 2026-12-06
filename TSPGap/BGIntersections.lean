@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BGCycles
+module
+
+public import TSPGap.BGCycles
 
 /-!
 # The Benczúr–Goemans polygon core, II: intersections and equal traces
@@ -31,6 +33,8 @@ BG08 Section 3 for a *BG family* `IsBGFamily F` (symmetric, connected cross grap
 * `eq_of_same_trace` (`arc_injective`) and `not_cover` (`arcs_ne_univ`, KKO22 Fact 4.8):
   the two consequences the interval encoding needs, both from Proposition 20.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset
