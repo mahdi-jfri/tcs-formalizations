@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Polygon
+module
+
+public import TSPGap.Polygon
 
 /-!
 # Crossing components: separation, and Theorem 4.5
@@ -35,6 +37,8 @@ Near-minimality of the cuts is used only to know they are proper, so the
 root-free form takes properness as a hypothesis and mentions neither `x` nor
 `η`; Theorem 4.5 accordingly no longer needs `x ∈ subtourLP n`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HomogeneousProductization
-import TSPGap.CapacityLeaves
+module
+
+public import TSPGap.HomogeneousProductization
+public import TSPGap.CapacityLeaves
 
 /-!
 # Productization with rigid support
@@ -15,6 +17,8 @@ is a lower bound, not an exact factorization. Its column sums are still the
 original gradient. This is the entry point for the remaining leaf-removal
 capacity induction, not a capacity or coefficient estimate by itself.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

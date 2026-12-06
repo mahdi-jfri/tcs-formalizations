@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Polygon
-import Mathlib.Algebra.Order.Ring.Star
+module
+
+public import TSPGap.Polygon
+public import Mathlib.Algebra.Order.Ring.Star
 
 /-!
 # `k`-cycles of near-minimum cuts are long (BG08 Lemma 22 = KKO22 Lemma 4.19)
@@ -30,6 +32,8 @@ nonempty and proper by the 3-cycle clause, so `3(2 + η) ≥ 8`.
 `kCycle_two_div_le` was a declared box in `BlackBoxes.lean` until 2026-09-06; it is
 now proved here, and `InsideAtoms.lean` / `NearCycle.lean` import this file for it.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

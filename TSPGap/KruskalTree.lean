@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.GraphRank
+module
+
+public import TSPGap.GraphRank
 
 /-!
 # Kruskal trees and the greedy bound
@@ -23,6 +25,8 @@ For a weight `c` on the edges of `K_n`, a **Kruskal tree** (`IsKruskal`) is a sp
   `y(E) = n − 1 = |T|`.
 * `exists_spanningTree_le_weight` — the two together.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset SimpleGraph

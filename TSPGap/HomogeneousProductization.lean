@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HomogeneousLine
-import TSPGap.ResidueMatrix
+module
+
+public import TSPGap.HomogeneousLine
+public import TSPGap.ResidueMatrix
 
 /-!
 # Productization of a homogeneous stable polynomial
@@ -23,6 +25,8 @@ underlying `IsRealStable`, avoiding a dependency on the measure layer.
 The capacity lower bound and coefficient extraction are separate theorems;
 this module does not yet strengthen a probability or gap constant.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

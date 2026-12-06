@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.CapacitySupportReduction
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import TSPGap.CapacitySupportReduction
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # The edge bound for rigid support
@@ -16,6 +18,8 @@ number of supported entries is at most the number of vertices minus one.
 This is the forest edge bound in the algebraic interface; no converse or
 graph-acyclicity assertion is needed here.
 -/
+
+@[expose] public section
 
 namespace TSPGap.CapacityMatrix
 

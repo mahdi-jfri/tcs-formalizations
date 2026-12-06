@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.ExcludedCombs
-import TSPGap.Rooted
+module
+
+public import TSPGap.ExcludedCombs
+public import TSPGap.Rooted
 
 /-!
 # Configurations of a family of cuts: the hypotheses of the polygon core
@@ -25,6 +27,8 @@ adapters, which additionally exclude *every* cycle of the closure
 `Theorem52.lean` and will live in `PolygonOneSideExistence.lean`.  This file
 sits below `PolygonFamily.lean`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

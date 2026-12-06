@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.SeymourTheorem
+module
+
+public import TSPGap.SeymourTheorem
 
 /-!
 # Packing `T`-cuts under positive integer weights, by subdivision
@@ -28,6 +30,8 @@ vertex sets back on `V` (`projS`) keeps the terminal parity (`card_projS_inter`)
 `e` in the projected cut of `S'` forces some edge of `P_e` into the cut of `S'`
 (`exists_crossing`), so by disjointness `e` lies in at most `|P_e| = 2 w e` projected cuts.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace MGraph

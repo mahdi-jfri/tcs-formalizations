@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import TSPGap.TuckerSufficiency
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import TSPGap.TuckerSufficiency
 
 /-!
 # The incidence graph of a family, and asteroidal triples (Tucker 1972, §1–§2)
@@ -28,6 +30,8 @@ necessity: a consecutive-ones order admits no asteroidal triple
 Theorem 7 (a minimal asteroidal triple is one of the five patterns) is
 `TuckerForbidden.lean`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

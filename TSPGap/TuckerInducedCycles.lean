@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerReduction
+module
+
+public import TSPGap.TuckerReduction
 
 /-!
 # Induced cycles contain cycles (BG08 Proposition 5, for symmetric families)
@@ -27,6 +29,8 @@ that the family is **symmetric**:
   with handle `C₀` and teeth `C₁, C₃, C₂ᶜ` (both need the complements and the missed
   element of `W`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

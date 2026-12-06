@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TreePolytope
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+module
+
+public import TSPGap.TreePolytope
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 
 /-!
 # Components, the rank inequality, and the forest count
@@ -24,6 +26,8 @@ connected components:
   (`IsTree.card_edgeFinset`), and the edges of `A` are partitioned by the components.
 * `numComp_eq_of_reachable_eq` — the component count depends only on reachability.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset SimpleGraph

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BernoulliCount
-import TSPGap.BinomialPoisson
+module
+
+public import TSPGap.BernoulliCount
+public import TSPGap.BinomialPoisson
 
 /-!
 # Poisson lower bounds for Bernoulli sums (KKO21 Lemmas 2.21 and 2.22)
@@ -58,6 +60,8 @@ comparison `P[Bin ≤ j] ≤ P[Poi ≤ j]` at equal means is false
 (`Bin(2, 0.51)` at `j = 1`: `0.7399 > 0.7284`), so no per-configuration
 argument à la Lemma 2.21 can work.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace Bernoulli

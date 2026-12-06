@@ -3,12 +3,14 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
-import TSPGap.CauchyBinet
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
-import Mathlib.Data.Sym.Sym2.Order
-import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+module
+
+public import TSPGap.Basic
+public import TSPGap.CauchyBinet
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
+public import Mathlib.Data.Sym.Sym2.Order
+public import Mathlib.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 
 /-!
 # The reduced oriented incidence matrix
@@ -61,6 +63,8 @@ rank fails, so the graph is disconnected.  The linear algebra already knows.
 * `fullRowRank_colsOn_reducedIncidence_iff` — the graph bridge.
 * `gramMinor_reducedIncidence` — the target.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

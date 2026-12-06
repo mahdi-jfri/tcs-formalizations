@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.StableLogDerivative
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.Algebra.Polynomial.BigOperators
+module
+
+public import TSPGap.StableLogDerivative
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
 # Homogeneous polynomials on a translated diagonal line
@@ -15,6 +17,8 @@ coefficient the value at the all-one vector. The chain rule and Euler's
 identity give the two polynomial identities consumed by `ResidueTable`.
 These results do not require nonnegative coefficients or multiaffinity.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.CapacitySupportRank
+module
+
+public import TSPGap.CapacitySupportRank
 
 /-!
 # Leaf counts for the capacity induction
@@ -13,6 +15,8 @@ bound. At least one row is required for the `+1` version: the empty matrix
 is deliberately not claimed to have a leaf. Isolated columns are allowed,
 so deleting a zero spectator column can be handled separately by consumers.
 -/
+
+@[expose] public section
 
 namespace TSPGap.CapacityMatrix
 

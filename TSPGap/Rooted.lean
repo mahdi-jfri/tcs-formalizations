@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
-import TSPGap.Polygon
-import TSPGap.Components
+module
+
+public import TSPGap.Basic
+public import TSPGap.Polygon
+public import TSPGap.Components
 
 /-!
 # Rooted cuts and rooted crossing components (KKO22 §4.2)
@@ -34,6 +36,8 @@ avoiding `u₀, v₀` the fourth crossing condition `A ∪ B ≠ V` is automatic
 the unrooted development that condition had to be bought from a `root` field
 of `PolygonRep`; here it is a theorem about the cuts themselves.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

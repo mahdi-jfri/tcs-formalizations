@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.ResidueBasis
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import TSPGap.ResidueBasis
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Residue tables and their stochastic matrices
@@ -20,6 +22,8 @@ The inputs here are polynomial identities, not additional assumptions on a
 probability theorem. `HomogeneousProductization` supplies them from the
 homogeneous line construction before using this matrix for stable polynomials.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,12 +3,14 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.KruskalTree
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import TSPGap.KruskalTree
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
 # Edmonds' theorem for the spanning-tree polytope of `K_n`
@@ -28,6 +30,8 @@ tree then has `c`-weight strictly above `⟨c, y⟩`, while the greedy bound
 The corollary `exists_treeDist_restrict` is the vector KKO22 use: the restricted LP point
 `e₀.restrict x₀` of a subtour-LP point with `x₀(e₀) = 1`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

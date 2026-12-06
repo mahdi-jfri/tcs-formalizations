@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerMatrices
-import TSPGap.PolygonConfigurations
+module
+
+public import TSPGap.TuckerMatrices
+public import TSPGap.PolygonConfigurations
 
 /-!
 # From Tucker configurations to cycles and combs (BG08 Proposition 6, Corollary 7)
@@ -27,6 +29,8 @@ a forbidden structure of `F`:
 This file has the setup, the comb lemmas and the 3-cycle lemmas; Proposition 5 and the
 induced-cycle lemmas follow.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

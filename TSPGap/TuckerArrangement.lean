@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerIncidenceGraph
+module
+
+public import TSPGap.TuckerIncidenceGraph
 
 /-!
 # Consecutive arrangements from the absence of asteroidal triples (Tucker's Theorem 6)
@@ -28,6 +30,8 @@ all of them, with the induction hypothesis for smaller instances — is Tucker's
 5 and the rotation claim; it is an explicit hypothesis `CoreStep α` of the assembled
 theorem `exists_c1pList_of_no_asteroidal` until it is proved.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

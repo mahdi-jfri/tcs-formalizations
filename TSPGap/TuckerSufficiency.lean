@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TuckerMatrices
+module
+
+public import TSPGap.TuckerMatrices
 
 /-!
 # Towards Tucker's theorem: consecutive-ones orders as lists
@@ -18,6 +20,8 @@ run `[s, s + l)`.
   (enumerations `Fin O.card ≃ O`) for rows inside `O`;
 * the twin lemma and the overlap-component decomposition follow in later sections.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HalfPlanePartialFractions
-import Mathlib.RingTheory.Polynomial.Content
+module
+
+public import TSPGap.HalfPlanePartialFractions
+public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # Residues on a common, possibly repeated denominator
@@ -18,6 +20,8 @@ also at roots of the denominator.
 This is the common-denominator input for the productization matrix. The
 matrix's row, column and weighted-row identities are separate obligations.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

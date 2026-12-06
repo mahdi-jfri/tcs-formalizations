@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MultiGraphContract
+module
+
+public import TSPGap.MultiGraphContract
 
 /-!
 # Seymour's theorem: packing `T`-cuts in a bipartite multigraph
@@ -38,6 +40,8 @@ rewritten in the even-set terms of `OJOIN_DESIGN.md`:
 A packing is an indexed family `Fin k → Finset V` (`IsCutPacking`); the consumers count
 `#{i : e ∈ δ(S i)}` directly.
 -/
+
+@[expose] public section
 
 universe u v
 

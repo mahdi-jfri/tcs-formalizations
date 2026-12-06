@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Polygon
+module
+
+public import TSPGap.Polygon
 
 /-!
 # Circular-ones and consecutive-ones rows
@@ -37,6 +39,8 @@ relabeling `O` along an injection (`.map`).  The export `CircularOnesData`
 packages an enumeration with a start and a length for every row — exactly the
 `out`/`start`/`len`/`outside_eq_arc` data of `PolygonRep`, and nothing else.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

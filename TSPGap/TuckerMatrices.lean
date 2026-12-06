@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.CircularOnes
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+module
+
+public import TSPGap.CircularOnes
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 /-!
 # Tucker's forbidden configurations
@@ -44,6 +46,8 @@ monotonicity and relabeling lemmas.  The sufficiency theorem — a Tucker-free f
 the consecutive-ones property — is `TSPGap/TuckerSufficiency.lean`; the reduction of a
 configuration to a cycle or a comb of a symmetric family is `TSPGap/TuckerReduction.lean`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

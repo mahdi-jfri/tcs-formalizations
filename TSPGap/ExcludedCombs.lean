@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.ExcludedCycles
+module
+
+public import TSPGap.ExcludedCycles
 
 /-!
 # Near-minimum cuts contain no comb (BG08 Lemma 23)
@@ -24,6 +26,8 @@ for the three cells `Cᵢ ⊆ H` and `Dᵢ ⊆ Hᶜ` — checked on the membersh
 endpoints of an edge — and the LP bound `2` on each of the six nonempty proper
 cells: `12 ≤ 5(2 + η)` forces `η ≥ 2/5`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

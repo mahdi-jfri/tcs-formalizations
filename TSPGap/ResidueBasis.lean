@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HalfPlaneResidues
+module
+
+public import TSPGap.HalfPlaneResidues
 
 /-!
 # The common-denominator residue basis
@@ -17,6 +19,8 @@ For a split monic denominator, its derivative and Euler remainder have
 explicit expansions in this basis. These identify the row and weighted-row
 sums of the productization matrix; the leading coefficient identifies columns.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BernoulliCount
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import TSPGap.BernoulliCount
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 /-!
 # The binomial lower tail below the mean against shifted Poisson tails
@@ -29,6 +31,8 @@ the tail is bounded by `P[Bin(N − ℓ, (m x − ℓ)/(N − ℓ)) ≤ j − �
 This is Hoeffding's second-difference argument for Theorem 4 specialised to the indicator
 of `{≤ j}`; it uses only `j < m x`, so no upper clause on the threshold is needed.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace Bernoulli

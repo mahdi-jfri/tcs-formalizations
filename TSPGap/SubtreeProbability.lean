@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Leaves
-import TSPGap.Uncrossing
-import Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import TSPGap.Leaves
+public import TSPGap.Uncrossing
+public import Mathlib.Combinatorics.SimpleGraph.Metric
 
 /-!
 # Subtree probabilities: KKO22 Lemma 2.11 and Corollary 2.12
@@ -33,6 +35,8 @@ already force exactly one `A`–`B` tree edge by pure counting.
   marginals agree with `x₀` on every edge touching `S`.
 * `prob_exactlyOne_betweenEdges` — **Corollary 2.12**, no longer a box.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset
