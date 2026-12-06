@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
 
 /-!
 # Max-flow / min-cut for the four-layer network `s → A → B → t`
@@ -31,6 +33,8 @@ The route is compact maximization plus residual reachability.
 * `exists_flow_of_cut` — the theorem: if every cut has capacity at least
   `τ ≥ 0`, there is a flow of value exactly `τ`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

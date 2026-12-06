@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Tactic
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The Bernoulli-sum parity toolkit (KKO21 §2.5)
@@ -35,6 +37,8 @@ We work with the finite product measure directly: the atom at the success
 set `t ⊆ ι` has probability `∏_{i ∈ t} q i · ∏_{i ∉ t} (1 - q i)`, so no
 measure-theoretic apparatus is needed.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace Bernoulli

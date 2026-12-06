@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Uncrossing
+module
+
+public import TSPGap.Uncrossing
 
 /-!
 # The polygon representation of crossing near-minimum cuts (KKO22 §4.1)
@@ -50,6 +52,8 @@ This encoding is a *prototype* (roadmap Phase 2 explicitly budgets for
 revising it); the sanity lemmas at the end (`outsideIn_eq_arc`,
 `two_le_card_outsideIn`, Fact 4.2) exercise it.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Bernoulli
-import Mathlib.Algebra.Ring.IsFormallyReal
+module
+
+public import TSPGap.Bernoulli
+public import Mathlib.Algebra.Ring.IsFormallyReal
 
 /-!
 # Hoeffding's extremal theorem for Bernoulli sums (KKO21 Theorem 2.15)
@@ -42,6 +44,8 @@ expectation along the segment `qᵢ + qⱼ = c` as `A + Bc + C·qᵢqⱼ`:
 
 Hence all interior entries of `q` are equal.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace Bernoulli

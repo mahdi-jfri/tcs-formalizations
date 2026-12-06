@@ -3,13 +3,15 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # The exponential-family limit: every marginal vector is a limit of Gibbs distributions
@@ -31,6 +33,8 @@ coordinate derivatives vanish, which reads `marginal θ_k = x − (2/k) θ_k`, a
 correction tends to `0`.  A convergent subsequence of the Gibbs vectors in the compact cube
 `[0,1]^Ω` is the required limit.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace ExpFamily

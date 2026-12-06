@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HalfPlaneRational
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
+module
+
+public import TSPGap.HalfPlaneRational
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 
 /-!
 # The logarithmic-derivative sign supplied by stability
@@ -20,6 +22,8 @@ The statement uses the raw zero-free predicate, so the existing
 `IsRealStable` definition can supply it directly after complexification.
 There is no multiaffinity or derivative-stability assumption.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

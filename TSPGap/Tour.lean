@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
-import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+module
+
+public import TSPGap.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 
 /-!
 # The output layer: shortcutting a spanning closed walk into a tour
@@ -36,6 +38,8 @@ cost: `List.dedup` picks out the tour order (it keeps *last* occurrences, so
 the walk's final return to its start survives, which is what closes the
 cycle).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

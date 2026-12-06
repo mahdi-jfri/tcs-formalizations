@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic
 
 /-!
 # Endpoints of a supported perturbation in the nonnegative orthant
@@ -16,6 +18,8 @@ a boundary point as soon as one coordinate of its direction is negative.
 Taking the minimum of the finitely many positive ratios gives an explicit
 positive step; no compactness or optimization theorem is needed.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,14 +3,16 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Stable
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Complex.Polynomial.GaussLucas
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.RingTheory.TotallySplit
+module
+
+public import TSPGap.Stable
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Complex.Polynomial.GaussLucas
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
 
 /-!
 # The marker calculus I: reflection and certified differentiation
@@ -41,6 +43,8 @@ coefficient has no interior zero; that is all the certificate is for.  In the
 layered application the certificates are explicit projected layers, supplied
 by the face machinery, so no generic leading-coefficient calculus is needed.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

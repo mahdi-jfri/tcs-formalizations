@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Stable
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import TSPGap.Stable
+public import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # Weighted determinant stability
@@ -50,6 +52,8 @@ Nor is any base-change lemma: `FullRowRank.vecMul_eq_zero` complexifies the
 hypothesis by separating real and imaginary parts, which works precisely because
 `A` is real.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

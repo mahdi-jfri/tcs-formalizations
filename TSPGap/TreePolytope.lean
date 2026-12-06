@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Uncrossing
-import TSPGap.TreeDist
-import Mathlib.Algebra.BigOperators.Sym
+module
+
+public import TSPGap.Uncrossing
+public import TSPGap.TreeDist
+public import Mathlib.Algebra.BigOperators.Sym
 
 /-!
 # The spanning-tree polytope, and the restricted LP point
@@ -22,6 +24,8 @@ bringing the restricted total down to `n − 1`.
 That membership is equivalent to being a convex combination of spanning trees is Edmonds'
 theorem, proved downstream (`exists_treeDist_of_inTreePolytope`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

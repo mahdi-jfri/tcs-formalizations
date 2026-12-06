@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HalfPlaneRational
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Algebra.Polynomial.Splits
+module
+
+public import TSPGap.HalfPlaneRational
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Algebra.Polynomial.Splits
 
 /-!
 # Nonnegative partial fractions for a reduced real rational function
@@ -19,6 +21,8 @@ cleared, so it remains meaningful at the poles.
 This completes the reduced-denominator rational-function step; it does not
 yet construct the common residue matrix for a homogeneous stable polynomial.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

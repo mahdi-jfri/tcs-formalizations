@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MultiGraphWalks
+module
+
+public import TSPGap.MultiGraphWalks
 
 /-!
 # Contraction of a vertex set, and the contraction inequality
@@ -30,6 +32,8 @@ least `|J| − 1 = |restrict J|` edges.  (♠) itself follows from the cycle bou
 cycle at `u` avoiding `ux` has weight at least `2` — by peeling cycles at `u`
 (`sharp_of_cycles`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace MGraph

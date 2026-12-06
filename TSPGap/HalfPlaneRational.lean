@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.HalfPlanePoles
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.FunProp
+module
+
+public import TSPGap.HalfPlanePoles
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Tactic.FunProp
 
 /-!
 # Cancellation and residues of real rational functions
@@ -20,6 +22,8 @@ No properness or real-rootedness is needed for these local conclusions.
 Those additional hypotheses belong to the subsequent global partial-fraction
 and productization argument, not to the pole-order lemma.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

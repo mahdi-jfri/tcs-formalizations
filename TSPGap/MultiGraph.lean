@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Tactic
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Data.Int.Star
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Int.Star
 
 /-!
 # Labelled multigraphs: degrees, even edge sets, `T`-joins, cuts
@@ -29,6 +31,8 @@ For an edge finset `D`:
 * bipartite colourings, under which every even set has even size (`even_card_of_isEven`)
   and every weight of an even set is even (`even_wt_of_isEven`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

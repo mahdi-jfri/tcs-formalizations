@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
-import Mathlib.Algebra.Order.Star.Real
+module
+
+public import TSPGap.Basic
+public import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Spanning-tree distributions with prescribed marginals
@@ -25,6 +27,8 @@ The key identity `expectedCard_eq_sum` is the one place the marginal
 condition is used: exchanging the order of summation turns "expected
 number of tree edges in `F`" into "`x`-mass of `F`".
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.CapacityMatrix
-import Mathlib.Data.Fintype.Prod
+module
+
+public import TSPGap.CapacityMatrix
+public import Mathlib.Data.Fintype.Prod
 
 /-!
 # Support reduction at fixed marginals
@@ -15,6 +17,8 @@ and support cardinality strictly decreases. The result has no nonzero balanced
 supported direction. This is the algebraic forest invariant; its combinatorial
 leaf consequences are proved separately, not assumed by a probability theorem.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace CapacityMatrix

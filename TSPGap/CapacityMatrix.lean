@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.NonnegativeEndpoint
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import TSPGap.NonnegativeEndpoint
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Fixed-marginal matrices and their products of linear forms
@@ -14,6 +16,8 @@ a fixed strictly positive evaluation vector. Log concavity selects a feasible
 endpoint whose product does not exceed the original product; no capacity
 infimum or extremum-attainment hypothesis is involved.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace CapacityMatrix

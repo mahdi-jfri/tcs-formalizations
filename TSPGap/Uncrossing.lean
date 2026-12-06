@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
+module
+
+public import TSPGap.Basic
 
 /-!
 # Uncrossing near-minimum cuts (KKO21 §2.3)
@@ -40,6 +42,8 @@ Everything reduces to the disjoint-union identity: for disjoint `S`, `T`,
 `x(δ(S)) + x(δ(T)) - x(δ(S ∪ T))` counts the edges between `S` and `T`
 exactly twice.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Tactic
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Analysis.CStarAlgebra.Classes
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Real stability and generating polynomials
@@ -56,6 +58,8 @@ variables (`X i · X j ↦ X k ^ 2`), and multiplication preserves multi-affinit
 only when the factors' coordinate supports are disjoint.  `StableLimit.lean`
 relies on neither.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Basic
+module
+
+public import TSPGap.Basic
 
 /-!
 # Euler's theorem for edge multisets
@@ -32,6 +34,8 @@ Hierholzer's argument, in the form that needs no components:
 for a spanning tree `T` and a join `J` with `T ⊎ J` even, a closed walk through
 every vertex of cost exactly `c(T) + c(J)`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset SimpleGraph

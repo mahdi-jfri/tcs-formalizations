@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MultiGraph
-import Mathlib.Data.List.TakeWhile
+module
+
+public import TSPGap.MultiGraph
+public import Mathlib.Data.List.TakeWhile
 
 /-!
 # Walks in a labelled multigraph
@@ -30,6 +32,8 @@ The two structural facts for Seymour's theorem:
 `takeUntil`/`dropUntil` split a walk at the first occurrence of a vertex, with their supports
 characterised by `takeWhile`/`dropWhile`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace MGraph

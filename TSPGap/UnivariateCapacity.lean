@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # One-variable coefficient extraction from a capacity bound
@@ -20,6 +22,8 @@ No minimizer of `p(t)/t` is assumed, and neither normalization nor positive
 capacity is required. Iterating this estimate on stable count polynomials is
 a separate step.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

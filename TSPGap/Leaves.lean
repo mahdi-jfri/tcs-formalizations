@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TreeDist
+module
+
+public import TSPGap.TreeDist
 
 /-!
 # The endpoints of `e₀` are leaves
@@ -27,6 +29,8 @@ vacuous there (KKO22 Appendix B, the proof of Theorem 6.1).
 * `rootEdge_notMem_of_prob` — `e₀` lies in no tree of the support.
 * `card_cut_inter_rootPair` — the tree crosses `{u₀, v₀}` exactly twice.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset

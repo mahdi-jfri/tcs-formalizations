@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Determinant
+module
+
+public import TSPGap.Determinant
 
 /-!
 # Cauchy–Binet, and the Gram expansion of the determinant polynomial
@@ -54,6 +56,8 @@ vertex deleted, edges oriented from `inf` to `sup`.
 multi-affinity then come for free, and `StableLimit.lean`'s fixed-rank machinery
 already speaks this language.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

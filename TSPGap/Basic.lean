@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import Mathlib.Tactic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 /-!
 # Basic definitions: the subtour LP, metric costs, tours
@@ -16,6 +18,8 @@ pairs `Sym2 (Fin n)`; cost and LP vectors are functions `Sym2 (Fin n) → ℝ`,
 so symmetry is automatic.  Diagonal elements `s(v, v)` exist in `Sym2` but
 are excluded from every sum and constraint below.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

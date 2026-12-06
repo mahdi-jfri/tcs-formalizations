@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Hoeffding
+module
+
+public import TSPGap.Hoeffding
 
 /-!
 # Counting probabilities of Bernoulli sums
@@ -19,6 +21,8 @@ and the Poisson point mass `poi`.
 Split off `Poisson.lean` on 2026-09-11 so that the binomial–Poisson comparison
 (`BinomialPoisson.lean`) can use these without sitting downstream of its own consumer.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 namespace Bernoulli
