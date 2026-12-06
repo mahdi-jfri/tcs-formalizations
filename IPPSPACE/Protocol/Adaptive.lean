@@ -40,7 +40,7 @@ theorem pmf_bind_apply_le {α β : Type*} (μ : PMF α) (f : α → PMF β) (b :
     (ε : ℝ≥0∞) (hf : ∀ a, f a b ≤ ε) : (μ.bind f) b ≤ ε := by
   calc
     _ = ∑' a, μ a * f a b := PMF.bind_apply μ f b
-    _ ≤ ∑' a, μ a * ε := ENNReal.tsum_le_tsum (fun a => mul_le_mul_right (hf a) _)
+    _ ≤ ∑' a, μ a * ε := tsum_le_tsum (fun a => mul_le_mul_right (hf a) _)
     _ = ε := by rw [ENNReal.tsum_mul_right, μ.tsum_coe, one_mul]
 
 /-- Outside an exceptional event, use a continuation bound; on that event,
@@ -51,7 +51,7 @@ theorem pmf_bind_apply_le_event_add {α β : Type*} (μ : PMF α) (f : α → PM
   calc
     _ = ∑' a, μ a * f a b := PMF.bind_apply μ f b
     _ ≤ ∑' a, μ a * ((if a ∈ E then 1 else 0) + ε) := by
-      apply ENNReal.tsum_le_tsum
+      apply tsum_le_tsum
       intro a
       apply mul_le_mul_right
       by_cases ha : a ∈ E
@@ -59,7 +59,7 @@ theorem pmf_bind_apply_le_event_add {α β : Type*} (μ : PMF α) (f : α → PM
           ((f a).coe_le_one b).trans (le_add_of_nonneg_right zero_le)
       · simpa only [ite_eq_right ha, zero_add] using hf a ha
     _ = μ.toOuterMeasure E + ε := by
-      simp only [mul_add, ENNReal.tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul]
+      simp only [mul_add, tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul]
       congr 1
 
 variable {R : Type*} [CommRing R]

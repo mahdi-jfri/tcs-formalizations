@@ -36,7 +36,7 @@ theorem AlgebraicOperator.round_error_probability_le (op : AlgebraicOperator)
         (d : ℝ≥0∞) / S.card := by
   classical
   rw [toOuterMeasure_uniformPMFOfFinset_apply]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   gcongr
   exact_mod_cast op.round_error_card_le d c reply p S hp hc
 

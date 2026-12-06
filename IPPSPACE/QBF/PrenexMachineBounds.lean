@@ -28,7 +28,7 @@ theorem PrenexTask.ControlBound.mono {task : PrenexTask} {L E B E' B' : ℕ}
     (h : task.ControlBound L E B) (he : E ≤ E') (hb : B ≤ B') :
     task.ControlBound L E' B' := by
   cases task <;> simp only [PrenexTask.ControlBound] at *
-  all_goals first | trivial | exact ⟨h.1, h.2.trans he⟩ | exact ⟨h.1, h.2.trans hb⟩
+  all_goals first | exact ⟨h.1, h.2.trans he⟩ | exact ⟨h.1, h.2.trans hb⟩
 
 theorem PrenexMachineState.ControlBound.mono {state : PrenexMachineState} {L E B E' B' : ℕ}
     (h : state.ControlBound L E B) (he : E ≤ E') (hb : B ≤ B') :
