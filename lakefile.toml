@@ -6,6 +6,13 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+# CSLib, used by IPPSPACE, Toda, PCP and Complexitylib. Earlier versions of this repository kept
+# a copy of the CSLib modules they import under vendor/Cslib.
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "22b39634cb3dc80d829683ad1f65c5680b722309"
+
 [[lean_lib]]
 name = "Palomar"
 globs = ["Palomar.+"]
@@ -25,14 +32,8 @@ relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
-# Unchanged upstream source snapshots shared by IPPSPACE, Toda and PCP.
-# Attribution, exact revisions, and checksums: vendor/UPSTREAM.json.
-[[lean_lib]]
-name = "Cslib"
-srcDir = "vendor"
-roots = ["Cslib.Computability.Circuit.Signature"]
-globs = ["Cslib.+"]
-
+# Source snapshot of Complexitylib shared by IPPSPACE, Toda and PCP. Attribution, exact
+# revision, checksums, and the changes made for Lean v4.36.0: vendor/UPSTREAM.json.
 [[lean_lib]]
 name = "Complexitylib"
 srcDir = "vendor"
