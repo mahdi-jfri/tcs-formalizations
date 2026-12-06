@@ -91,9 +91,11 @@ Complexitylib supplies the unchanged definitions and reverse inclusion.
 Start with the [IPPSPACE guide](docs/ip-pspace/README.md),
 [review checkpoints](docs/ip-pspace/REVIEW.md), and
 [reproduction instructions](docs/ip-pspace/RELEASE_NOTES.md).
-The sources include the required unchanged Complexitylib and CSLib modules,
-with pinned revisions, attribution, and checksum checks recorded in the
-[upstream inventory](docs/ip-pspace/UPSTREAM.md).
+The sources include the required Complexitylib modules (with the small Lean
+v4.36.0 fixes listed in [vendor/UPSTREAM.json](vendor/UPSTREAM.json)) and
+require CSLib as a Lake dependency pinned to `22b3963`; revisions, attribution,
+and checksum checks are recorded in [vendor/UPSTREAM.json](vendor/UPSTREAM.json)
+and the [upstream inventory](docs/ip-pspace/UPSTREAM.md).
 The development has passed Lean checking and agent cross-review.
 This addition is prepared as a review candidate.
 
@@ -112,7 +114,9 @@ Start with the [Toda guide](docs/toda/README.md), the
 [foundations audit](docs/toda/FOUNDATIONS.md) of the upstream definitions and
 the oracle-machine model, and the
 [development history](docs/toda/DEVELOPMENT_HISTORY.md).
-The library shares the vendored Complexitylib and CSLib snapshot with IPPSPACE;
+The library shares the vendored Complexitylib snapshot (with the small Lean
+v4.36.0 fixes listed in [vendor/UPSTREAM.json](vendor/UPSTREAM.json)) and the
+CSLib Lake dependency (`22b3963`) with IPPSPACE;
 the merged inventory and checksums are in [vendor/UPSTREAM.json](vendor/UPSTREAM.json).
 
 Principal paper:
@@ -182,7 +186,7 @@ the shared vendored-source provenance check, and the Toda and PCP axiom audits.
 See the [TSP verification record](docs/tsp/VERIFICATION.md) for the recorded results.
 
 The IPPSPACE review runner builds its library with warnings treated as errors,
-checks the exact public theorem types, verifies all 303 vendored source hashes,
+checks the exact public theorem types, verifies all 295 vendored Complexitylib source hashes,
 and audits transitive axiom dependencies for every imported IPPSPACE,
 Complexitylib, and CSLib declaration. Its dedicated CI workflow builds these
 sources from a fresh checkout using only the pinned Mathlib dependency cache,
@@ -213,7 +217,7 @@ release from [CITATION.cff](CITATION.cff).
 ## License and attribution
 
 Apache License 2.0 (see [LICENSE](LICENSE)). Formalization by Troy Lee, with
-AI-assisted proof development using Claude (Anthropic) and Codex (OpenAI). Vendored Complexitylib and CSLib
+AI-assisted proof development using Claude (Anthropic) and Codex (OpenAI). Vendored Complexitylib
 sources retain their original authorship and Apache-2.0 licensing.
 The build checks the formal theorem statements and their proofs in Lean.
 The proof guides explain how those statements correspond to the intended

@@ -18,8 +18,8 @@ This component was developed in a standalone project and then added to
 [PR #10](https://github.com/troyjlee/tcs-formalizations/pull/10), at merge
 commit
 [`55d5b145`](https://github.com/troyjlee/tcs-formalizations/commit/55d5b145158e564cf4a18bb5ef20ce8fad0f3d94).
-It shares the pinned toolchain, Mathlib revision, and vendored
-Complexitylib/CSLib snapshot with the IPPSPACE component. The repository CI
+It shares the pinned toolchain, Mathlib revision, CSLib Lake dependency
+(`22b3963`), and vendored Complexitylib snapshot with the IPPSPACE component. The repository CI
 and the IPPSPACE review workflow passed on the pull request. Release
 `toda-v0.1.0` was published on October 15, 2026, at that merge commit as
 [`toda-v0.1.0`](https://github.com/troyjlee/tcs-formalizations/releases/tag/toda-v0.1.0)
@@ -105,8 +105,10 @@ the upstream audit and the exact source/model choices.
 ## Build and audit
 
 The repository pins Lean `v4.36.0` and Mathlib `v4.36.0` for every library. The
-`Toda` library imports 193 of the unchanged Complexitylib modules and four of
-the unchanged CSLib modules vendored under `vendor/`; the snapshot is shared with
+`Toda` library imports 193 Complexitylib modules vendored under `vendor/`
+(with the small Lean v4.36.0 fixes listed in
+[vendor/UPSTREAM.json](../../vendor/UPSTREAM.json)) and uses CSLib as a Lake
+dependency pinned to `22b3963`; the snapshot is shared with
 IPPSPACE and PCP, and its revisions, licenses, and SHA-256 checksums are recorded in
 the shared inventory [vendor/UPSTREAM.json](../../vendor/UPSTREAM.json).
 No neighboring checkout is required.
@@ -164,4 +166,4 @@ which lists every version.
 ## License
 
 Apache-2.0. Build helpers were adapted from the IPPSPACE component.
-Vendored Complexitylib and CSLib files retain their attribution and licenses.
+Vendored Complexitylib files retain their attribution and license.

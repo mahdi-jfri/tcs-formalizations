@@ -413,9 +413,11 @@ build permits existing legacy warnings under its current CI policy. See
 
 ## Complexitylib integration
 
-The source snapshot contains 238 unchanged Complexitylib modules at revision
-`add0aca8ee0d71e68969f2cb45cf91554a50f787` and four unchanged CSLib modules at
-`311d27ad8458b61e9b7461fc83a480e4be97aef2`. It includes the complete import
+The source snapshot contains 238 Complexitylib modules at revision
+`add0aca8ee0d71e68969f2cb45cf91554a50f787` (with the small Lean v4.36.0 fixes
+listed in [vendor/UPSTREAM.json](../../vendor/UPSTREAM.json)), and CSLib is
+required as a Lake dependency pinned to
+`22b39634cb3dc80d829683ad1f65c5680b722309`. It includes the complete import
 closure required for the actual `IP` and `PSPACE` definitions, machine-time
 certificates, and upstream `IP_subset_PSPACE`. Every source retains its original
 module name and attribution; the shared inventory

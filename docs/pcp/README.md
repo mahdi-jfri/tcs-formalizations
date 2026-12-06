@@ -77,10 +77,11 @@ imports, including private helpers. Only `propext`, `Classical.choice` and
 the final theorem signatures and checks that their elaborated proofs go through
 the paper's low-degree test, Lemma 3.3 (`GeneratorLowDegreeTest.exists_close`).
 
-PCP imports unchanged Complexitylib and CSLib modules from the shared
-[vendor](../../vendor/README.md) snapshot, whose upstream revisions and checksums
-are recorded in `vendor/UPSTREAM.json` and verified by
-`python3 scripts/check-upstream.py`.
+PCP imports Complexitylib modules from the shared
+[vendor](../../vendor/README.md) snapshot (with the small Lean v4.36.0 fixes
+listed in `vendor/UPSTREAM.json`) and CSLib as a Lake dependency pinned to
+`22b3963`; Complexitylib revisions and checksums are recorded in
+`vendor/UPSTREAM.json` and verified by `python3 scripts/check-upstream.py`.
 
 This component was developed in a standalone project pinned to Lean and Mathlib
 v4.33.0, where the vendored modules carried Lean 4.33 compatibility patches. For its
