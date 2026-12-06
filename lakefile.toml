@@ -13,18 +13,24 @@ name = "cslib"
 git = "https://github.com/leanprover/cslib"
 rev = "22b39634cb3dc80d829683ad1f65c5680b722309"
 
+# Mathlib's package sets `requiresModuleSystem`. Every library below except Complexitylib
+# imports Mathlib without using the module system, so it sets `allowNonModules`.
 [[lean_lib]]
 name = "Palomar"
 globs = ["Palomar.+"]
+allowNonModules = true
 
 [[lean_lib]]
 name = "Sunflower"
+allowNonModules = true
 
 [[lean_lib]]
 name = "SunflowerChecks"
+allowNonModules = true
 
 [[lean_lib]]
 name = "TSPGap"
+allowNonModules = true
 
 [lean_lib.leanOptions]
 pp.unicode.fun = true
@@ -40,8 +46,14 @@ srcDir = "vendor"
 roots = ["Complexitylib"]
 globs = ["Complexitylib.+"]
 
+# On Lean v4.36.0, the unused-tactic linter flags 20 tactics in 10 files of the snapshot, all but
+# one unchanged from upstream. It is off for this library, so that those files stay as they are.
+[lean_lib.leanOptions]
+weak.linter.unusedTactic = false
+
 [[lean_lib]]
 name = "IPPSPACE"
+allowNonModules = true
 
 [lean_lib.leanOptions]
 autoImplicit = false
@@ -49,6 +61,7 @@ pp.unicode.fun = true
 
 [[lean_lib]]
 name = "Toda"
+allowNonModules = true
 
 [lean_lib.leanOptions]
 autoImplicit = false
@@ -56,6 +69,7 @@ pp.unicode.fun = true
 
 [[lean_lib]]
 name = "PCP"
+allowNonModules = true
 
 [lean_lib.leanOptions]
 pp.unicode.fun = true
@@ -66,6 +80,7 @@ weak.linter.style.header = false
 
 [[lean_lib]]
 name = "TSPGapChecks"
+allowNonModules = true
 
 [lean_lib.leanOptions]
 pp.unicode.fun = true
