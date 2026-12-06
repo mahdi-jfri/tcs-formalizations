@@ -282,6 +282,9 @@ theorem exists_isRobustSunflower_rao {w : ℕ} {a b : ℝ} (hw : 2 ≤ w)
     (hcard : raoKappa (2 ^ 60) a b w ^ w ≤ ((𝓕.card : ℕ) : ℝ)) :
     ∃ 𝒢 ⊆ 𝓕, IsRobustSunflower a b X 𝒢 := by
   classical
+  have hC1 : (1 : ℝ) ≤ (2 : ℝ) ^ 60 := one_le_pow₀ (by norm_num)
+  have hC55 : (2 : ℝ) ^ 55 * 32 = (2 : ℝ) ^ 60 := by norm_num
+  generalize (2 : ℝ) ^ 60 = C at hcard hC1 hC55
   have hw1 : 1 ≤ w := by omega
   have hw2R : (2 : ℝ) ≤ (w : ℝ) := by exact_mod_cast hw
   -- `w/b ≥ 2`, so `lg(w/b) > 1`, so `κ₀ > 1`
@@ -289,10 +292,10 @@ theorem exists_isRobustSunflower_rao {w : ℕ} {a b : ℝ} (hw : 2 ≤ w)
     rw [le_div_iff₀ hb0]
     nlinarith [hw2R, hb1, hb0]
   have hlg1 : 1 < lg ((w : ℝ) / b) := one_lt_lg hwb2
-  have hCa1 : (1 : ℝ) ≤ 2 ^ 60 / a := by
+  have hCa1 : (1 : ℝ) ≤ C / a := by
     rw [le_div_iff₀ ha0]
-    nlinarith [ha1]
-  have hR1 : 1 < raoKappa (2 ^ 60) a b w := by
+    nlinarith [ha1, hC1]
+  have hR1 : 1 < raoKappa C a b w := by
     rw [raoKappa]
     nlinarith [hlg1, hCa1]
   refine exists_isRobustSunflower_of_link hR1 hw1 hu hSX hcard ?_
@@ -302,7 +305,7 @@ theorem exists_isRobustSunflower_rao {w : ℕ} {a b : ℝ} (hw : 2 ≤ w)
   -- the link data, restricted to the trimmed subfamily
   have hulink : IsUniform (w - Z.card) (link 𝓕 Z) := hu.link Z
   have hu' : IsUniform (w - Z.card) 𝓗 := fun _ hS => hulink (hsub hS)
-  have hsp' : IsRaoSpread (raoKappa (2 ^ 60) a b w) (w - Z.card) 𝓗 := hsp.subset hsub
+  have hsp' : IsRaoSpread (raoKappa C a b w) (w - Z.card) 𝓗 := hsp.subset hsub
   have hSX' : ∀ T ∈ 𝓗, T ⊆ X \ Z := by
     intro T hT
     obtain ⟨S, hS, hZS, rfl⟩ := mem_link.mp (hsub hT)
@@ -311,7 +314,7 @@ theorem exists_isRobustSunflower_rao {w : ℕ} {a b : ℝ} (hw : 2 ≤ w)
     exact ⟨hSX S hS hx.1, hx.2⟩
   have hne' : 𝓗.Nonempty := by
     rw [← Finset.card_pos]
-    have h1 : (1 : ℝ) ≤ raoKappa (2 ^ 60) a b w ^ (w - Z.card) := one_le_pow₀ hR1.le
+    have h1 : (1 : ℝ) ≤ raoKappa C a b w ^ (w - Z.card) := one_le_pow₀ hR1.le
     have h2 : (0 : ℝ) < ((𝓗.card : ℕ) : ℝ) := lt_of_lt_of_le zero_lt_one (le_trans h1 hge)
     exact_mod_cast h2
   have hw'1 : 1 ≤ w - Z.card := by omega
@@ -340,8 +343,8 @@ theorem exists_isRobustSunflower_rao {w : ℕ} {a b : ℝ} (hw : 2 ≤ w)
     rw [le_div_iff₀ hlog19_pos]
     nlinarith [h0, hlog19_lt1]
   have ha0' : (0 : ℝ) < a⁻¹ := inv_pos.mpr ha0
-  rw [raoKappa, show (2 : ℝ) ^ 60 / a = 2 ^ 60 * a⁻¹ from div_eq_mul_inv _ _]
-  nlinarith [mul_le_mul_of_nonneg_left hlogw'b ha0'.le,
+  rw [raoKappa, show C / a = C * a⁻¹ from div_eq_mul_inv _ _]
+  nlinarith [hC55, mul_le_mul_of_nonneg_left hlogw'b ha0'.le,
     mul_le_mul_of_nonneg_left hlgwb ha0'.le,
     mul_le_mul_of_nonneg_left hlog2wb ha0'.le]
 

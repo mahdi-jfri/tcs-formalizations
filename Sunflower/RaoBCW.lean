@@ -158,7 +158,14 @@ theorem kappa_cond_of_lg {r w : ℕ} (hr : 1 ≤ r) (hw : 2 ≤ w) :
   have hlg0 : (0 : ℝ) ≤ lg (w : ℝ) := by linarith
   have h1 : (r : ℝ) * (Real.log (2 * (w : ℝ)) + 1) ≤ (r : ℝ) * (4 * lg (w : ℝ)) :=
     mul_le_mul_of_nonneg_left hkey hr0
-  nlinarith [h1, mul_nonneg hr0 hlg0]
+  calc 2 ^ 56 * (r : ℝ) * (Real.log (2 * (w : ℝ)) + 1)
+      = 2 ^ 56 * ((r : ℝ) * (Real.log (2 * (w : ℝ)) + 1)) := by ring
+    _ ≤ 2 ^ 56 * ((r : ℝ) * (4 * lg (w : ℝ))) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
+    _ = (2 ^ 56 * 4) * ((r : ℝ) * lg (w : ℝ)) := by ring
+    _ ≤ 2 ^ 60 * ((r : ℝ) * lg (w : ℝ)) :=
+        mul_le_mul_of_nonneg_right (by norm_num) (mul_nonneg hr0 hlg0)
+    _ = 2 ^ 60 * (r : ℝ) * lg (w : ℝ) := by ring
 
 /-- **The uniform sunflower theorem at `(2⁶⁰·r·lg w)^w`.** -/
 theorem rao_bcw_uniform {r w : ℕ} (hr : 2 ≤ r) (hw : 2 ≤ w)
