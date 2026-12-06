@@ -270,7 +270,7 @@ theorem Config.terminates (a : Config R Q) :
     ∃ n, Steps a n a.result.2 ⟨[], a.result.1⟩ ∧ n ≤ a.result.2 := by
   generalize hc : a.result.2 = c
   induction c using Nat.strong_induction_on generalizing a with
-  | h c ih =>
+  | ind c ih =>
     cases hs : a.step with
     | none =>
       have ht := a.step_none_iff.mp hs

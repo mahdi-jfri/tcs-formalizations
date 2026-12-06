@@ -96,7 +96,8 @@ def edgeValue (H : Finset F) (G : SimpleGraph (Fin n → H)) [DecidableRel G.Adj
   classical
   simp only [edgeValue, gridInterpolate_eq, ThreeColorVerifier.edgeValue,
     ThreeColorGrid.edgeExtension]
-  congr 10 <;> first | rfl | exact Subsingleton.elim _ _ | (funext a; split_ifs <;> rfl)
+  refine congrArg (MvPolynomial.eval _) ?_
+  convert rfl
 
 end Grid
 

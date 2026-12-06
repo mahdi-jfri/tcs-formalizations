@@ -39,7 +39,7 @@ theorem branch_cost (hr : 1 ≤ r) (s : TestRandomness t r) (p : Fin 10 → ℕ)
     (hhq : listSize hs ≤ W) (hhb : listSize (bs.map Bool.toNat) ≤ W)
     (haddr : ∀ z ∈ ComputableHadamardTest.queries hr s, Nat.size (address p (code z)) ≤ W) :
     (branch.run st).2 ≤ branchConstant * (2 ^ t + 3 * r + W + 5) ^ 9 := by
-  let zs := (ComputableHadamardTest.queries hr s).map code
+  let zs := (ComputableHadamardTest.queries hr s).map HadamardLabel.code
   have hzlen : zs.length = 2 * r + 4 := by
     simp only [zs, List.length_map, ComputableHadamardTest.queries_eq, testQueries_length]
   have hcodes : ∀ z ∈ zs, Nat.size z ≤ 2 ^ t + W := by

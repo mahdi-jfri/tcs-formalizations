@@ -35,7 +35,7 @@ theorem code_listSize (xs : List Sym) : listSize (code xs) ≤ 3 * xs.length := 
     obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hv
     have h := (size_le_self w).trans (code_le_two xs w hw)
     omega)
-  simpa [code, Nat.mul_comm] using h
+  simpa [LangSymbolBridge.code, Nat.mul_comm] using h
 
 theorem parse_cost (t : List Bool × List Bool × List Bool) :
     (parse.run (AmplifiedProtocol.initial (code (encodeTriple t)))).2 ≤
@@ -99,10 +99,10 @@ theorem parse_cost (t : List Bool × List Bool × List Bool) :
   have hnsize := size_le_self N
   simp only [run_seq_snd, run_copy_snd, run_copy_fst, setList_lists,
     Function.update_of_ne (by decide : (139 : Fin 140) ≠ 132), he,
-    show listSize [] = 0 from rfl, hs2.1, code, List.length_map]
+    show listSize [] = 0 from rfl, hs2.1, LangSymbolBridge.code, List.length_map]
   change _ ≤ 2000 * (N + 1) ^ 2
   change listSize (code (encodeTriple t)) ≤ 3 * N at hinput
-  dsimp only [code] at hinput
+  dsimp only [LangSymbolBridge.code] at hinput
   dsimp only [N] at hnsize hc1' hc2' hn hinput
   nlinarith only [hinput, hc1', hc2', hnsize, ha, hn, Nat.zero_le (N ^ 2)]
 

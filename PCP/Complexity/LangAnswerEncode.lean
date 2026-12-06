@@ -14,7 +14,7 @@ namespace PCP.Lang.AnswerEncode
 open PCP.Machine LangSymbolBridge
 
 theorem code_bits (bs : List Bool) : code (ofBits bs) = bs.map Bool.toNat := by
-  simp only [code, ofBits, List.map_map]
+  simp only [LangSymbolBridge.code, ofBits, List.map_map]
   congr 1
   funext b
   cases b <;> rfl
@@ -31,7 +31,8 @@ theorem query_run (st : State 4 1) (h : Nat.size (st.regs 0) ≤ st.regs 1)
   simp only [query, run_seq_fst, run_assign_fst, run_push_fst, Expr.eval,
     setList_lists, setReg_lists, setReg_regs, Function.update_self]
   rw [hb, hL]
-  simp only [List.reverse_nil, List.nil_append, encodeAnswer, code, List.map_cons, symbolCode]
+  simp only [List.reverse_nil, List.nil_append, encodeAnswer, LangSymbolBridge.code,
+    List.map_cons, symbolCode]
   exact congrArg (2 :: ·) (code_bits _).symm
 
 /-- Full query packing retains a polynomial charged runtime. -/
@@ -55,7 +56,8 @@ def halt : Stmt 4 1 := .push 0 0
 theorem halt_run (st : State 4 1) (b : Bool) (h : st.regs 0 = b.toNat)
     (hL : st.lists 0 = []) :
     (halt.run st).1.lists 0 = code (encodeAnswer (.inl b)) := by
-  cases b <;> simp [halt, Stmt.run, Function.update, h, hL, code, encodeAnswer, symbolCode]
+  cases b <;> simp [halt, Stmt.run, Function.update, h, hL, LangSymbolBridge.code,
+    encodeAnswer, symbolCode]
 
 theorem halt_cost (st : State 4 1) (b : Bool) (h : st.regs 0 = b.toNat) :
     (halt.run st).2 ≤ 2 := by

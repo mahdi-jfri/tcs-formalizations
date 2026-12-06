@@ -35,7 +35,7 @@ noncomputable def series (v : Fin (k + 1) → R) : Polynomial R :=
 @[simp] theorem coeff_series (v : Fin (k + 1) → R) (j : Fin (k + 1)) :
     (series v).coeff j = v j := by
   classical
-  simp [series, coeff_monomial, Fin.val_inj]
+  simp [series, coeff_monomial, Finsupp.single_apply, Fin.val_inj]
 
 theorem series_injective : Function.Injective (series (R := R) (k := k)) := by
   intro v w h

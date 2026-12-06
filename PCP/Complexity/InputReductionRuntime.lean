@@ -14,7 +14,7 @@ namespace PCP.Machine.InputReductionRuntime
 open Lang LangSymbolBridge
 
 theorem code_ofBits (x : List Bool) : code (ofBits x) = x.map Bool.toNat := by
-  simp only [code, ofBits, List.map_map]
+  simp only [LangSymbolBridge.code, ofBits, List.map_map]
   congr 1
   funext b
   cases b <;> rfl
@@ -22,7 +22,7 @@ theorem code_ofBits (x : List Bool) : code (ofBits x) = x.map Bool.toNat := by
 theorem code_triple (t : List Bool × List Bool × List Bool) :
     code (encodeTriple t) =
       t.1.map Bool.toNat ++ 2 :: (t.2.1.map Bool.toNat ++ 2 :: t.2.2.map Bool.toNat) := by
-  simp only [encodeTriple, code, List.map_append, List.map_cons]
+  simp only [encodeTriple, LangSymbolBridge.code, List.map_append, List.map_cons]
   change code (ofBits t.1) ++ 2 :: code (ofBits t.2.1) ++ 2 :: code (ofBits t.2.2) = _
   simp only [code_ofBits, List.append_assoc, List.cons_append]
 
@@ -35,11 +35,12 @@ theorem code_bounded (xs : List Sym) : ∀ v ∈ code xs, v ≤ 2 := by
 
 theorem code_size (xs : List Sym) : listSize (code xs) ≤ 3 * xs.length := by
   induction xs with
-  | nil => simp [code, listSize]
+  | nil => simp [LangSymbolBridge.code, listSize]
   | cons s xs ih =>
     have hs : Nat.size (symbolCode s) ≤ 2 := (size_le_self _).trans
       (by cases s with | sep => rfl | bit b => cases b <;> decide)
-    simp only [code, List.map_cons, listSize, List.sum_cons, List.length_cons] at ih ⊢
+    simp only [LangSymbolBridge.code, List.map_cons, listSize, List.sum_cons,
+      List.length_cons] at ih ⊢
     omega
 
 theorem bit_ne_separator (x : List Bool) : ∀ v ∈ x.map Bool.toNat, v ≠ 2 := by

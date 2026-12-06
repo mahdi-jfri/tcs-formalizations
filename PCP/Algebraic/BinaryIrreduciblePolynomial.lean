@@ -39,7 +39,7 @@ def coefficient (t : ℕ) (i : Fin (2 ^ t)) (k : ℕ) : ZMod 2 :=
 /-- The polynomial at one explicit finite address, using `ofFn`'s coefficient
 constructor directly to avoid passing its noncomputable polynomial-module instance. -/
 def candidate (t : ℕ) (i : Fin (2 ^ t)) : (ZMod 2)[X] :=
-  ⟨.ofCoeff (List.ofFn (fun k : Fin (t + 1) => coefficient t i k.val)).toFinsupp⟩
+  .ofCoeff (List.ofFn (fun k : Fin (t + 1) => coefficient t i k.val)).toFinsupp
 
 @[simp] theorem candidate_coeff (t : ℕ) (i : Fin (2 ^ t)) (k : ℕ) :
     (candidate t i).coeff k = coefficient t i k := by

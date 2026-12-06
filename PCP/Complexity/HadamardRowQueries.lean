@@ -22,7 +22,7 @@ def queries : Stmt 80 32 :=
   .seq (.copy 7 24) (.seq initialQueries (.seq factorLoop (.rev 24)))
 
 theorem queries_decomposition (hr : 1 ≤ r) (s : TestRandomness t r) :
-    (ComputableHadamardTest.queries hr s).map code =
+    (ComputableHadamardTest.queries hr s).map HadamardLabel.code =
       prefixQueries hr s ++ factorPrefix s (r - 1) := by
   simp only [ComputableHadamardTest.queries, List.map_append, List.map_cons, List.map_nil,
     List.map_flatMap, prefixQueries, unitLabel, linearLabel, ComputableHadamardTest.linearQuery,
@@ -33,7 +33,8 @@ theorem queries_decomposition (hr : 1 ≤ r) (s : TestRandomness t r) :
 theorem queries_run (hr : 1 ≤ r) (s : TestRandomness t r) (st : State 80 32)
     (hc : Context s st) :
     Context s (queries.run st).1 ∧
-      (queries.run st).1.lists 24 = (ComputableHadamardTest.queries hr s).map code := by
+      (queries.run st).1.lists 24 =
+        (ComputableHadamardTest.queries hr s).map HadamardLabel.code := by
   let u := setList st 24 []
   have hu : Context s u := by simpa [Context, u, Function.update] using hc
   have hp := (prefix_spec hr s).output u hu

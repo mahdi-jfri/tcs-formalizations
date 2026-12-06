@@ -15,7 +15,7 @@ open PCP.Machine PCP.Machine.LangSymbolBridge
 
 /-- The public symbols retain the declared zero/one/two representation. -/
 theorem code_bits (xs : List Bool) : code (ofBits xs) = xs.map Bool.toNat := by
-  unfold code ofBits
+  unfold LangSymbolBridge.code ofBits
   rw [List.map_map]
   congr 1
   funext b
@@ -24,7 +24,7 @@ theorem code_bits (xs : List Bool) : code (ofBits xs) = xs.map Bool.toNat := by
 theorem code_triple (t : List Bool × List Bool × List Bool) :
     code (encodeTriple t) = t.1.map Bool.toNat ++ 2 ::
       (t.2.1.map Bool.toNat ++ 2 :: t.2.2.map Bool.toNat) := by
-  simp only [encodeTriple, code, List.map_append, List.map_cons, symbolCode]
+  simp only [encodeTriple, LangSymbolBridge.code, List.map_append, List.map_cons, symbolCode]
   change code (ofBits t.1) ++ 2 :: code (ofBits t.2.1) ++
     2 :: code (ofBits t.2.2) = _
   rw [code_bits, code_bits, code_bits]
@@ -98,7 +98,7 @@ theorem parse_run (t : List Bool × List Bool × List Bool) :
   have he130 : u.lists 130 = [] := rfl
   have he131 : u.lists 131 = [] := rfl
   have he139 : u.lists 139 = [] := rfl
-  have hlen : u.regs 414 = (encodeTriple t).length := by simp [u, code]
+  have hlen : u.regs 414 = (encodeTriple t).length := by simp [u, LangSymbolBridge.code]
   have hfirst := split_run 130 (by decide) _ _ (bits_no_separator t.1) u h0 he130
   have he' := (split_list 130 u 131 (by decide) (by decide)).trans he131
   have hf139 := (split_list 130 u 139 (by decide) (by decide)).trans he139

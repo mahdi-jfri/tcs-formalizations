@@ -35,7 +35,8 @@ theorem queries_cost (hr : 1 ≤ r) (s : TestRandomness t r) (st : State 80 32)
   have hf := factorLoop_run s v hpc
   have hfcost := factorLoop_cost s v hpc
   generalize hw : (factorLoop.run v).1 = w at *
-  have htrace : (w.lists 24).reverse = (ComputableHadamardTest.queries hr s).map code := by
+  have htrace :
+      (w.lists 24).reverse = (ComputableHadamardTest.queries hr s).map HadamardLabel.code := by
     simp only [hf.2, hp, setList_lists, Function.update_self, List.append_nil,
       List.reverse_append, List.reverse_reverse, queries_decomposition]
   have hsize : listSize (w.lists 24) ≤ (2 * r + 4) * (2 ^ t + 1) := by

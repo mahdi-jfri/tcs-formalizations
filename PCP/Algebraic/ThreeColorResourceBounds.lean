@@ -157,7 +157,7 @@ theorem pow_clog_two_le (N : ℕ) : 2 ^ Nat.clog 2 N ≤ 2 * max 1 N := by
   by_cases hN : N ≤ 1
   · interval_cases N <;> norm_num
   · have hN' : 1 < N := by omega
-    have hp := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) hN'
+    have hp := Nat.pow_pred_clog_lt_self 2 hN'
     have hc : 0 < Nat.clog 2 N := by
       rw [Nat.lt_clog_iff_pow_lt (by decide : 1 < 2)]
       simpa using hN'

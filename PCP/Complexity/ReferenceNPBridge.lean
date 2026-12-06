@@ -67,7 +67,7 @@ theorem checker_polyTime : Machine.PolyTimeRel (Cfg.accepts tm) := by
 /-- Every language in the exact pinned reference NP class has a concrete
 polynomial-time witness checker in this development's machine model. -/
 theorem to_inNP {L : Complexity.Language} (hL : L ∈ Complexity.NP) :
-    PCP.InNP Machine.PolyTimeRel L := by
+    PCP.InNP Machine.PolyTimeRel (· ∈ L) := by
   obtain ⟨k, tm, p, htm⟩ := mem_iff_polynomial.mp hL
   refine ⟨{
     witnessBound := p
@@ -85,6 +85,6 @@ theorem np_subset_pcp (L : Complexity.Language) (hL : L ∈ Complexity.NP) :
       (∀ x : List Bool, V.ReadsBelow x (p.eval x.length)) ∧
       (∀ x : List Bool, x ∈ L → V.CompleteAt x) ∧
       (∀ x : List Bool, x ∉ L → V.SoundAt x (1 / 2)) :=
-  PCP.np_subset_pcp L (to_inNP hL)
+  PCP.np_subset_pcp (· ∈ L) (to_inNP hL)
 
 end PCP.ReferenceNP

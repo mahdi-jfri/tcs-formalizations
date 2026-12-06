@@ -156,7 +156,7 @@ private theorem zero_of_constraints (hq : 2 * c < Fintype.card F)
   have hp : ∀ n : ℕ, 0 < n → f (ζ ^ n) = 0 := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn
       by_cases hbase : n ≤ c + 1
       · simpa only [nodes, Nat.sub_add_cancel hn] using hnodes ⟨n-1, by omega⟩

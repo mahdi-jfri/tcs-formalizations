@@ -142,7 +142,7 @@ theorem card_chosen_le (M : ℕ) : Fintype.card (Chosen M) ≤ 16 * max 1 M := b
   · have hM' : 1 < M := by omega
     have hc := Nat.clog_pos (by decide : 1 < 16) hM'
     rw [max_eq_right hc, max_eq_right (by omega : 1 ≤ M)]
-    have hpred := Nat.pow_pred_clog_lt_self (by decide : 1 < 16) hM'
+    have hpred := Nat.pow_pred_clog_lt_self 16 hM'
     have he : Nat.clog 16 M = (Nat.clog 16 M).pred + 1 :=
       (Nat.succ_pred_eq_of_pos hc).symm
     calc

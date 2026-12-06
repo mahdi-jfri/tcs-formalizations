@@ -32,7 +32,8 @@ def labels : Stmt 100 32 := queries.rename rowRegs id
 theorem labels_run (hr : 1 ≤ r) (s : TestRandomness t r) (st : State 100 32)
     (hc : Sources s st) :
     Sources s (labels.run st).1 ∧
-      (labels.run st).1.lists 24 = (ComputableHadamardTest.queries hr s).map code := by
+      (labels.run st).1.lists 24 =
+        (ComputableHadamardTest.queries hr s).map HadamardLabel.code := by
   have h := congrArg Prod.fst (queries.run_rename rowRegs id
     (Fin.castLE_injective _) Function.injective_id st)
   have hh := queries_run hr s (st.restrict rowRegs id) hc

@@ -197,7 +197,7 @@ linear upper bound first would make the seed count exponential. -/
 
 theorem two_pow_clog_le (m : ℕ) (hm : 2 ≤ m) : 2 ^ Nat.clog 2 m ≤ 2 * m := by
   have h1 : 1 < m := hm
-  have hlt : 2 ^ (Nat.clog 2 m - 1) < m := Nat.pow_pred_clog_lt_self (by norm_num) h1
+  have hlt : 2 ^ (Nat.clog 2 m - 1) < m := Nat.pow_pred_clog_lt_self 2 h1
   have hpos : 1 ≤ Nat.clog 2 m := Nat.clog_pos (by norm_num) hm
   calc 2 ^ Nat.clog 2 m = 2 ^ (Nat.clog 2 m - 1) * 2 := by
         rw [← pow_succ, Nat.sub_add_cancel hpos]
