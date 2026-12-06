@@ -112,7 +112,7 @@ theorem song_strict :
           ∃ (v : Fin n) (w : (⊤ : SimpleGraph (Fin n)).Walk v v),
             w.IsHamiltonianCycle ∧ tourCost c w ≤ (3 / 2 - ε) * lpCost c x := by
   refine ⟨ThresholdSlack.totalGain Song.H Song.layers Song.kappa,
-    Song.totalGain_gt_target, ?_⟩
+    by rw [show (2.05522e-30 : ℝ) = Song.targetGap from rfl]; with_reducible exact Song.totalGain_gt_target, ?_⟩
   intro n hn c hc x hx
   exact gap_of_rooted_gap
     (fun _ hm _ hc' _ hx' e₀ he₀ hce₀ => song_exact_rooted hm hc' hx' e₀ he₀ hce₀)
