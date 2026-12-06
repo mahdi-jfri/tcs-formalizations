@@ -85,7 +85,7 @@ def runFiniteVerifier (d : ℕ) (terminal : (ℕ → R) → R × ℕ) :
   | [], c, _ => PMF.pure (decide (c.value = (terminal c.point).1))
   | op :: ops, c, strategy =>
       if (checkRoundWithCost op d c strategy.1).1 then
-        (PMF.uniformOfFintype R).bind (fun r =>
+        (uniformPMFOfFintype R).bind (fun r =>
           runFiniteVerifier d terminal ops (c.advanceWithCost op strategy.1 r).1 (strategy.2 r))
       else PMF.pure false
 

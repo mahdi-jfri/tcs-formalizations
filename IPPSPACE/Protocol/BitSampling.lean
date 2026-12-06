@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
 import IPPSPACE.Protocol.PrimeField
-import Mathlib.Probability.Distributions.Uniform
+import IPPSPACE.Protocol.UniformPMF
 
 /-!
 # Fixed-width binary challenges with controlled bias
@@ -56,16 +56,16 @@ open scoped Classical ENNReal
 /-- Build a word from exactly `w` independent fair Boolean draws. -/
 def fairWord : (w : ℕ) → PMF (BitVec w)
   | 0 => PMF.pure 0
-  | w + 1 => (PMF.uniformOfFintype Bool).bind (fun b => (fairWord w).map (BitVec.cons b))
+  | w + 1 => (uniformPMFOfFintype Bool).bind (fun b => (fairWord w).map (BitVec.cons b))
 
 /-- Sequential fair-bit sampling is exactly uniform on fixed-width words. -/
-theorem fairWord_eq_uniform (w : ℕ) : fairWord w = PMF.uniformOfFintype (BitVec w) := by
+theorem fairWord_eq_uniform (w : ℕ) : fairWord w = uniformPMFOfFintype (BitVec w) := by
   induction w with
   | zero =>
     ext word
     have hword : word = 0 := BitVec.eq_of_toNat_eq (by have := word.isLt; simp at *; omega)
     subst word
-    simp [fairWord, PMF.uniformOfFintype_apply]
+    simp [fairWord, uniformPMFOfFintype_apply]
   | succ w ih =>
     ext word
     have hcons (b : Bool) (rest : BitVec w) :
@@ -77,25 +77,25 @@ theorem fairWord_eq_uniform (w : ℕ) : fairWord w = PMF.uniformOfFintype (BitVe
         rw [← hb, ← hr]
         exact (BitVec.cons_msb_setWidth word).symm
     have hmap (b : Bool) :
-        ((PMF.uniformOfFintype (BitVec w)).map (BitVec.cons b)) word =
+        ((uniformPMFOfFintype (BitVec w)).map (BitVec.cons b)) word =
           if word.msb = b then ((2 ^ w : ℕ) : ℝ≥0∞)⁻¹ else 0 := by
-      simp only [PMF.map_apply, PMF.uniformOfFintype_apply, card_bitWord, hcons]
+      simp only [PMF.map_apply, uniformPMFOfFintype_apply, card_bitWord, hcons]
       by_cases hb : word.msb = b <;> simp [hb]
-    simp only [fairWord, ih, PMF.bind_apply, hmap, PMF.uniformOfFintype_apply,
+    simp only [fairWord, ih, PMF.bind_apply, hmap, uniformPMFOfFintype_apply,
       Fintype.card_bool, card_bitWord]
     rw [ENNReal.tsum_mul_left]
     simp [pow_succ, ENNReal.mul_inv, mul_comm]
 
 /-- Probability semantics of sampling a uniform binary word and reducing it. -/
 def residueSampler (p : ℕ) : PMF (ZMod p) :=
-  (PMF.uniformOfFintype (BitVec (residueWidth p))).map (sampleResidue p)
+  (uniformPMFOfFintype (BitVec (residueWidth p))).map (sampleResidue p)
 
 theorem residueSampler_apply (p : ℕ) (a : ZMod p) :
     residueSampler p a =
       (Fintype.card {word : BitVec (residueWidth p) // sampleResidue p word = a} : ℝ≥0∞) /
         (2 ^ residueWidth p : ℕ) := by
   rw [← PMF.toOuterMeasure_apply_singleton, residueSampler,
-    PMF.toOuterMeasure_map_apply, PMF.toOuterMeasure_uniformOfFintype_apply, card_bitWord]
+    PMF.toOuterMeasure_map_apply, toOuterMeasure_uniformPMFOfFintype_apply, card_bitWord]
   congr 2
   exact Fintype.card_congr (Equiv.refl _)
 

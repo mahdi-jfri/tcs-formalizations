@@ -218,9 +218,9 @@ open scoped Classical ENNReal
 
 /-- All output probabilities are preserved by the additional private coins. -/
 theorem verifyReducedProtocol_uniform (S : List (List Bool) → List Bool) (input : List Bool) :
-    (PMF.uniformOfFintype (Fin (reducedCoinPolynomial.eval input.length) → Bool)).map
+    (uniformPMFOfFintype (Fin (reducedCoinPolynomial.eval input.length) → Bool)).map
       (verifyReducedProtocol S input) =
-    (PMF.uniformOfFintype (Fin (coinResourcePolynomial.eval (prenexReduction input).length) → Bool)).map
+    (uniformPMFOfFintype (Fin (coinResourcePolynomial.eval (prenexReduction input).length) → Bool)).map
       (verifyEncodedProtocol S (prenexReduction input)) := by
   have hfun : verifyReducedProtocol S input = verifyEncodedProtocol S (prenexReduction input) ∘
       (fun tape i => tape (Fin.castLE (prenexReduction_coins_le input) i)) := by
@@ -244,7 +244,7 @@ theorem verifyReducedProtocol_complete (input : List Bool) (htrue : EncodedTrueQ
 /-- Soundness includes malformed and open source inputs, against every strategy. -/
 theorem verifyReducedProtocol_soundness (S : List (List Bool) → List Bool)
     (input : List Bool) (hfalse : ¬ EncodedTrueQBF input) :
-    ((PMF.uniformOfFintype (Fin (reducedCoinPolynomial.eval input.length) → Bool)).map
+    ((uniformPMFOfFintype (Fin (reducedCoinPolynomial.eval input.length) → Bool)).map
       (verifyReducedProtocol S input)) true ≤ (1 : ℝ≥0∞) / 3 := by
   rw [verifyReducedProtocol_uniform]
   exact verifyEncodedProtocol_soundness S (prenexReduction input)

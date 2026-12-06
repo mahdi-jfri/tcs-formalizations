@@ -85,7 +85,7 @@ open scoped Classical ENNReal
 output distribution; all surplus input-length-budget coins are ignored. -/
 theorem verifyEncodedProtocol_uniform (S : List (List Bool) → List Bool) (input : List Bool)
     (φ : {φ : PrenexQBF // φ.toQBF.Closed}) (h : decodeClosedPrenex input = some φ) :
-    (PMF.uniformOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
+    (uniformPMFOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
       (verifyEncodedProtocol S input) = φ.val.runTranscriptProtocol S := by
   have hfun : verifyEncodedProtocol S input =
       (φ.val.verifyRandomTape (unfoldTranscriptStrategy S φ.val.schedule.length [[]])) ∘
@@ -99,7 +99,7 @@ theorem verifyEncodedProtocol_uniform (S : List (List Bool) → List Bool) (inpu
 theorem verifyEncodedProtocol_decoded_soundness (S : List (List Bool) → List Bool)
     (input : List Bool) (φ : {φ : PrenexQBF // φ.toQBF.Closed})
     (h : decodeClosedPrenex input = some φ) (hfalse : ¬ φ.val.toQBF.IsTrue) :
-    ((PMF.uniformOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
+    ((uniformPMFOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
       (verifyEncodedProtocol S input)) true ≤ (1 : ℝ≥0∞) / 3 := by
   rw [verifyEncodedProtocol_uniform S input φ h]
   exact φ.val.runTranscriptProtocol_soundness_le_third φ.property hfalse S
@@ -117,7 +117,7 @@ theorem verifyEncodedProtocol_decoded_counting_soundness
 /-- Soundness covers all nonmembers, including invalid and open encoded inputs. -/
 theorem verifyEncodedProtocol_soundness (S : List (List Bool) → List Bool)
     (input : List Bool) (hfalse : ¬ EncodedTruePrenex input) :
-    ((PMF.uniformOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
+    ((uniformPMFOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
       (verifyEncodedProtocol S input)) true ≤ (1 : ℝ≥0∞) / 3 := by
   cases h : decodeClosedPrenex input with
   | none =>
@@ -125,7 +125,7 @@ theorem verifyEncodedProtocol_soundness (S : List (List Bool) → List Bool)
       funext tape
       exact verifyEncodedProtocol_reject S input h tape
     rw [hfun]
-    have hp : (PMF.uniformOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
+    have hp : (uniformPMFOfFintype (Fin (coinResourcePolynomial.eval input.length) → Bool)).map
         (fun _ => false) = PMF.pure false := PMF.map_const _ _
     rw [hp]
     simp

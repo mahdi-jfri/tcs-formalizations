@@ -114,22 +114,22 @@ open scoped Classical ENNReal
 
 /-- Uniform distributions are preserved by a bijection of finite sample spaces. -/
 theorem uniform_map_equiv {α β : Type*} [Fintype α] [Fintype β] [Nonempty α] [Nonempty β]
-    (e : α ≃ β) : (PMF.uniformOfFintype α).map e = PMF.uniformOfFintype β := by
+    (e : α ≃ β) : (uniformPMFOfFintype α).map e = uniformPMFOfFintype β := by
   ext b
   have heq (a : α) : b = e a ↔ e.symm b = a := by
     constructor
     · intro h; simp [h]
     · intro h; rw [← h]; simp
-  simp only [PMF.map_apply, PMF.uniformOfFintype_apply, heq, Fintype.card_congr e]
+  simp only [PMF.map_apply, uniformPMFOfFintype_apply, heq, Fintype.card_congr e]
   simp
 
 /-- Independent uniform draws form a uniform pair. -/
 theorem uniform_bind_pair {α β : Type*} [Fintype α] [Fintype β] [Nonempty α] [Nonempty β] :
-    (PMF.uniformOfFintype α).bind (fun a =>
-      (PMF.uniformOfFintype β).map (fun b => (a, b))) = PMF.uniformOfFintype (α × β) := by
+    (uniformPMFOfFintype α).bind (fun a =>
+      (uniformPMFOfFintype β).map (fun b => (a, b))) = uniformPMFOfFintype (α × β) := by
   ext pair
   rcases pair with ⟨a, b⟩
-  simp [PMF.bind_apply, PMF.map_apply, PMF.uniformOfFintype_apply,
+  simp [PMF.bind_apply, PMF.map_apply, uniformPMFOfFintype_apply,
     Fintype.card_prod, ENNReal.mul_inv, ite_and]
 
 /-- The first block and the remaining blocks determine a word tape uniquely. -/
@@ -142,9 +142,9 @@ def wordTapeConsEquiv (n w : ℕ) :
 
 /-- A uniform word tape factors into its independent first word and suffix. -/
 theorem uniform_wordTape_succ (n w : ℕ) :
-    PMF.uniformOfFintype (Fin (n + 1) → BitVec w) =
+    uniformPMFOfFintype (Fin (n + 1) → BitVec w) =
       (fairWord w).bind (fun word =>
-        (PMF.uniformOfFintype (Fin n → BitVec w)).map (Fin.cons word)) := by
+        (uniformPMFOfFintype (Fin n → BitVec w)).map (Fin.cons word)) := by
   rw [fairWord_eq_uniform]
   have h := uniform_map_equiv (wordTapeConsEquiv n w)
   rw [← uniform_bind_pair, PMF.map_bind] at h
@@ -154,13 +154,13 @@ theorem uniform_wordTape_succ (n w : ℕ) :
 theorem verifyWordTape_uniform (p d : ℕ) (terminal : (ℕ → ZMod p) → ZMod p × ℕ)
     (ops : List AlgebraicOperator) (c : FiniteClaim (ZMod p))
     (strategy : MessageStrategy ops.length) :
-    (PMF.uniformOfFintype (Fin ops.length → BitVec (residueWidth p))).map
+    (uniformPMFOfFintype (Fin ops.length → BitVec (residueWidth p))).map
       (verifyWordTape p d terminal ops c strategy) =
         runMessageVerifier p d terminal ops c strategy := by
   induction ops generalizing c with
   | nil => exact PMF.map_const _ _
   | cons op ops ih =>
-    change (PMF.uniformOfFintype (Fin (ops.length + 1) → BitVec (residueWidth p))).map
+    change (uniformPMFOfFintype (Fin (ops.length + 1) → BitVec (residueWidth p))).map
       (verifyWordTape p d terminal (op :: ops) c strategy) = _
     rw [uniform_wordTape_succ, PMF.map_bind]
     simp only [PMF.map_comp, Function.comp_def, verifyWordTape, List.length_cons, verifyWordTapeCore, Fin.cons_zero, Fin.tail_cons,
@@ -182,7 +182,7 @@ theorem verifyWordTape_uniform (p d : ℕ) (terminal : (ℕ → ZMod p) → ZMod
 theorem verifyRandomTape_uniform (p d : ℕ) (terminal : (ℕ → ZMod p) → ZMod p × ℕ)
     (ops : List AlgebraicOperator) (c : FiniteClaim (ZMod p))
     (strategy : MessageStrategy ops.length) :
-    (PMF.uniformOfFintype (Fin (ops.length * residueWidth p) → Bool)).map
+    (uniformPMFOfFintype (Fin (ops.length * residueWidth p) → Bool)).map
       (verifyRandomTape p d terminal ops c strategy) =
         runMessageVerifier p d terminal ops c strategy := by
   rw [← verifyWordTape_uniform p d terminal ops c strategy,
@@ -200,9 +200,9 @@ def bitTapeAppendEquiv (n padding : ℕ) :
 
 /-- Restriction of a uniform longer tape is uniform on the retained prefix. -/
 theorem uniform_bitTape_prefix (n padding : ℕ) :
-    (PMF.uniformOfFintype (Fin (n + padding) → Bool)).map
+    (uniformPMFOfFintype (Fin (n + padding) → Bool)).map
       (fun tape i => tape (Fin.castAdd padding i)) =
-        PMF.uniformOfFintype (Fin n → Bool) := by
+        uniformPMFOfFintype (Fin n → Bool) := by
   rw [← uniform_map_equiv (bitTapeAppendEquiv n padding), ← uniform_bind_pair, PMF.map_comp]
   simp only [Function.comp_def, bitTapeAppendEquiv, Equiv.coe_fn_mk, Fin.append_left]
   rw [PMF.map_bind]
@@ -213,8 +213,8 @@ theorem uniform_bitTape_prefix (n padding : ℕ) :
 /-- Restrict any larger uniform tape to a bounded prefix, regardless of how
 its larger length is presented. -/
 theorem uniform_bitTape_restrict (n T : ℕ) (h : n ≤ T) :
-    (PMF.uniformOfFintype (Fin T → Bool)).map
-      (fun tape i => tape (Fin.castLE h i)) = PMF.uniformOfFintype (Fin n → Bool) := by
+    (uniformPMFOfFintype (Fin T → Bool)).map
+      (fun tape i => tape (Fin.castLE h i)) = uniformPMFOfFintype (Fin n → Bool) := by
   obtain ⟨padding, rfl⟩ := Nat.exists_eq_add_of_le h
   exact uniform_bitTape_prefix n padding
 
@@ -222,7 +222,7 @@ theorem uniform_bitTape_restrict (n T : ℕ) (h : n ≤ T) :
 theorem verifyPaddedRandomTape_uniform (p d : ℕ)
     (terminal : (ℕ → ZMod p) → ZMod p × ℕ) (ops : List AlgebraicOperator)
     (c : FiniteClaim (ZMod p)) (strategy : MessageStrategy ops.length) (padding : ℕ) :
-    (PMF.uniformOfFintype (Fin (ops.length * residueWidth p + padding) → Bool)).map
+    (uniformPMFOfFintype (Fin (ops.length * residueWidth p + padding) → Bool)).map
       (verifyPaddedRandomTape p d terminal ops c strategy padding) =
         runMessageVerifier p d terminal ops c strategy := by
   rw [← verifyRandomTape_uniform p d terminal ops c strategy,
@@ -251,7 +251,7 @@ open scoped Classical ENNReal
 
 theorem PrenexQBF.verifyRandomTape_uniform (φ : PrenexQBF)
     (strategy : MessageStrategy φ.schedule.length) :
-    (PMF.uniformOfFintype (Fin φ.randomBitBudget → Bool)).map (φ.verifyRandomTape strategy) =
+    (uniformPMFOfFintype (Fin φ.randomBitBudget → Bool)).map (φ.verifyRandomTape strategy) =
       φ.runMessageProtocol strategy :=
   IPPSPACE.verifyRandomTape_uniform _ _ _ _ _ _
 
@@ -268,9 +268,9 @@ theorem PrenexQBF.verifyRandomTape_honest (φ : PrenexQBF)
       (honestStrategy (arithmetize (R := ProtocolField (nodeCount φ.toQBF)) φ.matrix)
         φ.schedule initialClaim))
   have hs : φ.verifyRandomTape strategy tape ∈
-      ((PMF.uniformOfFintype (Fin φ.randomBitBudget → Bool)).map
+      ((uniformPMFOfFintype (Fin φ.randomBitBudget → Bool)).map
         (φ.verifyRandomTape strategy)).support :=
-    (PMF.mem_support_map_iff _ _ _).mpr ⟨tape, PMF.mem_support_uniformOfFintype tape, rfl⟩
+    (PMF.mem_support_map_iff _ _ _).mpr ⟨tape, mem_support_uniformPMFOfFintype tape, rfl⟩
   rw [φ.verifyRandomTape_uniform, φ.runMessageProtocol_honest hclosed htrue,
     PMF.support_pure, Set.mem_singleton_iff] at hs
   exact hs
@@ -278,7 +278,7 @@ theorem PrenexQBF.verifyRandomTape_honest (φ : PrenexQBF)
 theorem PrenexQBF.verifyRandomTape_soundness_le_third (φ : PrenexQBF)
     (hclosed : φ.toQBF.Closed) (hfalse : ¬ φ.toQBF.IsTrue)
     (strategy : MessageStrategy φ.schedule.length) :
-    ((PMF.uniformOfFintype (Fin φ.randomBitBudget → Bool)).map
+    ((uniformPMFOfFintype (Fin φ.randomBitBudget → Bool)).map
       (φ.verifyRandomTape strategy)) true ≤ (1 : ℝ≥0∞) / 3 := by
   rw [φ.verifyRandomTape_uniform]
   exact φ.runMessageProtocol_soundness_le_third hclosed hfalse strategy
@@ -296,7 +296,7 @@ theorem PrenexQBF.verifyRandomTape_counting_soundness (φ : PrenexQBF)
 /-- Padding transports the entire output distribution, not just an error bound. -/
 theorem PrenexQBF.verifyPaddedRandomTape_uniform (φ : PrenexQBF)
     (strategy : MessageStrategy φ.schedule.length) (padding : ℕ) :
-    (PMF.uniformOfFintype (Fin (φ.randomBitBudget + padding) → Bool)).map
+    (uniformPMFOfFintype (Fin (φ.randomBitBudget + padding) → Bool)).map
       (φ.verifyPaddedRandomTape strategy padding) = φ.runMessageProtocol strategy :=
   IPPSPACE.verifyPaddedRandomTape_uniform _ _ _ _ _ _ _
 
@@ -312,7 +312,7 @@ theorem PrenexQBF.verifyPaddedRandomTape_honest (φ : PrenexQBF)
 theorem PrenexQBF.verifyPaddedRandomTape_soundness_le_third (φ : PrenexQBF)
     (hclosed : φ.toQBF.Closed) (hfalse : ¬ φ.toQBF.IsTrue)
     (strategy : MessageStrategy φ.schedule.length) (padding : ℕ) :
-    ((PMF.uniformOfFintype (Fin (φ.randomBitBudget + padding) → Bool)).map
+    ((uniformPMFOfFintype (Fin (φ.randomBitBudget + padding) → Bool)).map
       (φ.verifyPaddedRandomTape strategy padding)) true ≤ (1 : ℝ≥0∞) / 3 := by
   rw [φ.verifyPaddedRandomTape_uniform]
   exact φ.runMessageProtocol_soundness_le_third hclosed hfalse strategy
@@ -331,7 +331,7 @@ theorem PrenexQBF.verifyRandomTape_mixed_soundness_le_third (φ : PrenexQBF)
     (hclosed : φ.toQBF.Closed) (hfalse : ¬ φ.toQBF.IsTrue)
     (strategies : PMF (MessageStrategy φ.schedule.length)) :
     (strategies.bind (fun strategy =>
-      (PMF.uniformOfFintype (Fin φ.randomBitBudget → Bool)).map
+      (uniformPMFOfFintype (Fin φ.randomBitBudget → Bool)).map
         (φ.verifyRandomTape strategy))) true ≤ (1 : ℝ≥0∞) / 3 :=
   pmf_bind_apply_le _ _ _ _ (fun strategy =>
     φ.verifyRandomTape_soundness_le_third hclosed hfalse strategy)

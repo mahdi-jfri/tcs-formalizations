@@ -5,7 +5,7 @@ Authors: Troy Lee
 -/
 import IPPSPACE.Protocol.Round
 import IPPSPACE.Arithmetization.Schedule
-import Mathlib.Probability.Distributions.Uniform
+import IPPSPACE.Protocol.UniformPMF
 
 /-!
 # Local soundness under a fresh uniform challenge
@@ -31,12 +31,12 @@ theorem AlgebraicOperator.round_error_probability_le (op : AlgebraicOperator)
     (d : ℕ) (c : EvaluationClaim R) (reply : Polynomial R) (p : MvPolynomial ℕ R)
     (S : Finset R) (hS : S.Nonempty) (hp : p.degreeOf op.coordinate ≤ d)
     (hc : ¬ c.IsTrue (op.act p)) :
-    (PMF.uniformOfFinset S hS).toOuterMeasure
+    (uniformPMFOfFinset S hS).toOuterMeasure
       {r | op.RoundCheck d c reply ∧ (op.advance c reply r).IsTrue p} ≤
         (d : ℝ≥0∞) / S.card := by
   classical
-  rw [PMF.toOuterMeasure_uniformOfFinset_apply]
-  simp only [Set.mem_ofPred_eq, div_eq_mul_inv]
+  rw [toOuterMeasure_uniformPMFOfFinset_apply]
+  simp only [Set.mem_setOf_eq]
   gcongr
   exact_mod_cast op.round_error_card_le d c reply p S hp hc
 
@@ -45,11 +45,11 @@ theorem AlgebraicOperator.round_error_probability_le_fintype [Fintype R]
     (op : AlgebraicOperator) (d : ℕ) (c : EvaluationClaim R) (reply : Polynomial R)
     (p : MvPolynomial ℕ R) (hp : p.degreeOf op.coordinate ≤ d)
     (hc : ¬ c.IsTrue (op.act p)) :
-    (PMF.uniformOfFintype R).toOuterMeasure
+    (uniformPMFOfFintype R).toOuterMeasure
       {r | op.RoundCheck d c reply ∧ (op.advance c reply r).IsTrue p} ≤
         (d : ℝ≥0∞) / Fintype.card R := by
   classical
-  simpa only [PMF.uniformOfFintype, Finset.card_univ] using
+  simpa only [uniformPMFOfFintype, Finset.card_univ] using
     op.round_error_probability_le d c reply p Finset.univ Finset.univ_nonempty hp hc
 
 /-- Apply local soundness at any actual round of the prenex schedule. Its degree
@@ -57,7 +57,7 @@ bound follows from the proved schedule invariant, with no further polynomial hyp
 theorem PrenexQBF.round_error_probability_le [Fintype R] (φ : PrenexQBF)
     (k : ℕ) (hk : k < φ.schedule.length) (c : EvaluationClaim R) (reply : Polynomial R)
     (hc : ¬ c.IsTrue (applyOperators (φ.schedule.drop k) (arithmetize φ.matrix))) :
-    (PMF.uniformOfFintype R).toOuterMeasure
+    (uniformPMFOfFintype R).toOuterMeasure
       {r | (φ.schedule[k]).RoundCheck (max 2 (nodeCount φ.matrix)) c reply ∧
         ((φ.schedule[k]).advance c reply r).IsTrue
           (applyOperators (φ.schedule.drop (k + 1)) (arithmetize φ.matrix))} ≤

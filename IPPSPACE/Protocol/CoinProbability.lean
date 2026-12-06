@@ -24,16 +24,16 @@ open scoped Classical ENNReal
 /-- Acceptance under a finite uniform distribution is exactly a counting ratio. -/
 theorem uniform_acceptance_eq_card {α : Type*} [Fintype α] [Nonempty α]
     (accept : α → Bool) :
-    ((PMF.uniformOfFintype α).map accept) true =
+    ((uniformPMFOfFintype α).map accept) true =
       ((Finset.univ.filter fun a => accept a = true).card : ℝ≥0∞) / Fintype.card α := by
   rw [← PMF.toOuterMeasure_apply_singleton, PMF.toOuterMeasure_map_apply,
-    PMF.uniformOfFintype, PMF.toOuterMeasure_uniformOfFinset_apply]
+    uniformPMFOfFintype, toOuterMeasure_uniformPMFOfFinset_apply]
   simp
 
 /-- The same counting ratio interpreted in the reals is the PMF mass. -/
 theorem uniform_acceptance_eq_ofReal {α : Type*} [Fintype α] [Nonempty α]
     (accept : α → Bool) :
-    ((PMF.uniformOfFintype α).map accept) true =
+    ((uniformPMFOfFintype α).map accept) true =
       ENNReal.ofReal (((Finset.univ.filter fun a => accept a = true).card : ℝ) /
         Fintype.card α) := by
   rw [uniform_acceptance_eq_card, ENNReal.ofReal_div_of_pos (by positivity)]
@@ -42,7 +42,7 @@ theorem uniform_acceptance_eq_ofReal {α : Type*} [Fintype α] [Nonempty α]
 /-- The rational threshold used upstream agrees with the PMF threshold. -/
 theorem uniform_acceptance_le_third_iff {α : Type*} [Fintype α] [Nonempty α]
     (accept : α → Bool) :
-    ((PMF.uniformOfFintype α).map accept) true ≤ (1 : ℝ≥0∞) / 3 ↔
+    ((uniformPMFOfFintype α).map accept) true ≤ (1 : ℝ≥0∞) / 3 ↔
       ((Finset.univ.filter fun a => accept a = true).card : ℚ) /
         Fintype.card α ≤ 1 / 3 := by
   rw [uniform_acceptance_eq_ofReal]
@@ -57,7 +57,7 @@ theorem uniform_acceptance_le_third_iff {α : Type*} [Fintype α] [Nonempty α]
 
 /-- Specialization to the upstream shape of a fixed-length Boolean tape. -/
 theorem bitTape_acceptance_le_third_iff (T : ℕ) (accept : (Fin T → Bool) → Bool) :
-    ((PMF.uniformOfFintype (Fin T → Bool)).map accept) true ≤ (1 : ℝ≥0∞) / 3 ↔
+    ((uniformPMFOfFintype (Fin T → Bool)).map accept) true ≤ (1 : ℝ≥0∞) / 3 ↔
       ((Finset.univ.filter fun tape => accept tape = true).card : ℚ) / 2 ^ T ≤ 1 / 3 := by
   simpa using uniform_acceptance_le_third_iff accept
 

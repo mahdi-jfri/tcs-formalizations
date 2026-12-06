@@ -81,7 +81,7 @@ def runVerifier (d : ℕ) (terminal : (ℕ → R) → R) : (ops : List Algebraic
   | [], c, _ => PMF.pure (decide (c.value = terminal c.point))
   | op :: ops, c, strategy =>
       if op.RoundCheck d c strategy.1 then
-        (PMF.uniformOfFintype R).bind (fun r =>
+        (uniformPMFOfFintype R).bind (fun r =>
           runVerifier d terminal ops (op.advance c strategy.1 r) (strategy.2 r))
       else PMF.pure false
 
@@ -123,7 +123,7 @@ theorem runVerifier_soundness [IsDomain R] (ops : List AlgebraicOperator)
     split
     next hcheck =>
       calc
-        _ ≤ (PMF.uniformOfFintype R).toOuterMeasure
+        _ ≤ (uniformPMFOfFintype R).toOuterMeasure
               {r | (op.advance c strategy.1 r).IsTrue (applyOperators ops p)} +
             (ops.length : ℝ≥0∞) * ((d : ℝ≥0∞) / Fintype.card R) := by
           apply pmf_bind_apply_le_event_add
