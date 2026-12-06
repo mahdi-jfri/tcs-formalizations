@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.RankSequence
+module
+
+public import TSPGap.RankSequence
 
 /-!
 # Log-concavity of the Bernoulli count law
@@ -33,6 +35,8 @@ closes on itself with no interval-support side condition.
 * `Bernoulli.probCount_logConcave` — the export, read off the generating
   product through `Bernoulli.probCount_eq_coeff`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

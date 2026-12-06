@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Incidence
-import TSPGap.StableLimit
+module
+
+public import TSPGap.Incidence
+public import TSPGap.StableLimit
 
 /-!
 # λ-uniform spanning-tree distributions are real stable
@@ -56,6 +58,8 @@ be split.  The zero case is *impossible*, not merely awkward: a `TreeDist` has
 total mass one, hence some tree of positive probability, hence a spanning tree,
 hence `Nonempty (Fin n)`.  The successor case then matches definitionally.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

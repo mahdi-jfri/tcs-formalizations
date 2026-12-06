@@ -3,10 +3,12 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MaxEntropyLimit
-import TSPGap.Stable
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Normed.Field.Approximation
+module
+
+public import TSPGap.MaxEntropyLimit
+public import TSPGap.Stable
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Field.Approximation
 
 /-!
 # Real stability survives the max-entropy limit, at fixed rank
@@ -54,6 +56,8 @@ nothing in this file assumes otherwise: arbitrary `rename` (a non-injective `f`
 identifies variables and squares them), and multiplication (except when the
 coordinate supports are disjoint).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

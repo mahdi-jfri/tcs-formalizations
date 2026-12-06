@@ -3,11 +3,13 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Theorem52
-import TSPGap.Tour
-import TSPGap.Leaves
-import TSPGap.Euler
-import TSPGap.EdmondsJoin
+module
+
+public import TSPGap.Theorem52
+public import TSPGap.Tour
+public import TSPGap.Leaves
+public import TSPGap.Euler
+public import TSPGap.EdmondsJoin
 
 /-!
 # KKO22 §6.2: the O-join vector
@@ -49,6 +51,8 @@ KKO22 Theorem 6.1 used to be a fourth, declared here beside its derivation.
 It is now proved, in `Theorem61.lean` — which has to sit below `TheoremB3.lean`
 and therefore below this file, since Theorem B.3 is what it consumes.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

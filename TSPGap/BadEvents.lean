@@ -1,5 +1,7 @@
-import TSPGap.InsideAtoms
-import TSPGap.TreeDist
+module
+
+public import TSPGap.InsideAtoms
+public import TSPGap.TreeDist
 
 /-!
 # The bad events, concretely
@@ -24,6 +26,8 @@ of what that proof assumes, namely that the tree meets `E→(L(p))` exactly once
 and misses `E∘(L(p))` entirely.  The edge set is the one Lemma 5.6 measures,
 `E(B→(p)) = E(L^∩R ∖ L*, L_R ∖ L^∩R)`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.RankSequence
+module
+
+public import TSPGap.RankSequence
 
 /-!
 # Stability of conditioned extreme faces
@@ -42,6 +44,8 @@ the ambient set, preserving the rank.
 * `exists_bernoulli_rank_law_faceDist` — the Bernoulli rank law for the
   conditioned law, by instantiating `RankSequence`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Rayleigh
+module
+
+public import TSPGap.Rayleigh
 
 /-!
 # Conditioning preserves the Rayleigh condition
@@ -46,6 +48,8 @@ for the same reason: the strict hypothesis `P(C) > 0` has no business here.
 
 Feder–Mihail is deliberately *not* in this file.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

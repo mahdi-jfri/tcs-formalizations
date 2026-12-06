@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.OJoin
+module
+
+public import TSPGap.OJoin
 
 /-!
 # What passes to the max-entropy limit
@@ -56,6 +58,8 @@ identity to carry to the limit is
 `P(A ∩ B ∩ C) · P(C) = P(A ∩ C) · P(B ∩ C)`, which is polynomial in the
 probability vector and so covered here — the conditional form is not.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.ThreeCell
+module
+
+public import TSPGap.ThreeCell
 
 /-!
 # Expected counts and conditioning on avoidance
@@ -31,6 +33,8 @@ when the conditioning event carries no mass.  Normalization appears only in
   conditioning kills the `D`-marginals and redistributes exactly `E[D]`
   among the others, each of which only grows.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

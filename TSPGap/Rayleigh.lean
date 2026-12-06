@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.TreeStability
+module
+
+public import TSPGap.TreeStability
 
 /-!
 # Stability implies the Rayleigh condition
@@ -42,6 +44,8 @@ converse of `isMultiAffine_genPoly` — transports it to an arbitrary multi-affi
 polynomial.  That keeps all the bookkeeping inside `Finset` combinatorics, where
 `sqExp` and `coeff_genPoly` already do the work.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

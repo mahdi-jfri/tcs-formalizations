@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.ProjectedLayers
-import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+module
+
+public import TSPGap.ProjectedLayers
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 /-!
 # The marker calculus III: the adjacent-layer bridge
@@ -45,6 +47,8 @@ lifted event, applied to the bridge normalized branchwise by
 one cross-multiplied cancellation.  `adjacent_layer_anti` is the
 complementation mirror for decreasing events.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

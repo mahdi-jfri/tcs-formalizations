@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.Flow
-import TSPGap.AdjacentLayers
+module
+
+public import TSPGap.Flow
+public import TSPGap.AdjacentLayers
 
 /-!
 # Finite weighted Strassen, and the adjacent-layer covering
@@ -27,6 +29,8 @@ already the right theorem, applied to the network whose arcs are the pairs
   that pair.  Fixed ranks then force every arc of the coupling to add
   exactly one edge, `|S| = k` and `|T| = k+1`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

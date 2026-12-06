@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.RayleighCondition
+module
+
+public import TSPGap.RayleighCondition
 
 /-!
 # Feder–Mihail: the generic weight layer
@@ -57,6 +59,8 @@ increasing event that ignores it.  Strong induction on the active set, with the
 auxiliary coordinate selected *inside the measure already conditioned on `e`* and
 required to co-occur with it.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

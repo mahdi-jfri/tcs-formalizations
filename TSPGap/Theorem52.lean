@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BadEventIndex
-import TSPGap.MainTheorem
+module
+
+public import TSPGap.BadEventIndex
+public import TSPGap.MainTheorem
 
 /-!
 # KKO22 Theorem 5.2, assembled at the global bad-event index
@@ -41,6 +43,8 @@ and `S` avoids `e₀`, so `e₀` is not among them and the two sums agree.
 so the theorem's cut quantifier is `PolygonFamily.CrossedBoth F`: `S` lies in
 one of the family's components and is crossed on both sides inside it.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

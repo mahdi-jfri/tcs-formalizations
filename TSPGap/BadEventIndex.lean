@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BadCount
-import TSPGap.PolygonFamily
-import TSPGap.SubtreeProbability
+module
+
+public import TSPGap.BadCount
+public import TSPGap.PolygonFamily
+public import TSPGap.SubtreeProbability
 
 /-!
 # The global bad-event index (KKO22 Theorem 5.2's event family)
@@ -30,6 +32,8 @@ their payload defaults to `∅`s, so they charge no edges
 activity, so they never occur.  Every Theorem 5.2 hypothesis about them
 holds trivially.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

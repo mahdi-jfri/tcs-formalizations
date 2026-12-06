@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.AdjacentLayers
+module
+
+public import TSPGap.AdjacentLayers
 
 /-!
 # The marker calculus IV: layer tails and KKO21 Lemma 5.4
@@ -34,6 +36,8 @@ The statements carry `totalMass w = 1` — inherited from the adjacent
 comparisons — and display `M = totalMass w` symbolically: this is the
 normalized export, not an arbitrary-mass theorem.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

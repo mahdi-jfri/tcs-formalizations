@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MaxEntropyExistence
+module
+
+public import TSPGap.MaxEntropyExistence
 
 /-!
 # The two scaled-marginal exports
@@ -52,6 +54,8 @@ derived from the theorems already in place, without reopening either proof:
   partition function (`partitionFn_eq_of_isLambdaUniform`), which is what turns its marginals
   into `lamMarginal`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

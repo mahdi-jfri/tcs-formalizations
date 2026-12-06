@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.FederMihail
-import TSPGap.Poisson
+module
+
+public import TSPGap.FederMihail
+public import TSPGap.Poisson
 
 /-!
 # Rank sequences I: the rank polynomial is real-rooted
@@ -38,6 +40,8 @@ rearrangement of the evaluation sum, using `FixedRankWeight` termwise.
 Next (increment 2): nonnegative coefficients force the roots `≤ 0`, giving
 the Bernoulli factorization and the bridge to `Bernoulli.probCount`.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.MarkerStability
-import TSPGap.FaceStability
+module
+
+public import TSPGap.MarkerStability
+public import TSPGap.FaceStability
 
 /-!
 # The marker calculus II: projected layers and the extraction identities
@@ -29,6 +31,8 @@ the marker polynomial with the `E_j` as coefficients.
   spectators to `1`: condition onto the endpoint face, whose marker
   polynomial *is* `E_j · y^{r−j}`, and cancel the nonzero marker power.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

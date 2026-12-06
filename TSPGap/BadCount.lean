@@ -3,7 +3,9 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.BadEvents
+module
+
+public import TSPGap.BadEvents
 
 /-!
 # From Lemma 5.4 to the per-polygon count of four
@@ -29,6 +31,8 @@ as a hypothesis, and `card_rightCharging_le_two_of_polygon` closes the loop:
 it discharges the exclusion from the assembled Lemma 5.4
 (`PolygonRep.lemma54_right`), leaving only the per-point geometric data.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

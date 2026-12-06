@@ -3,9 +3,11 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.EdmondsTree
-import TSPGap.ExpFamilyLimit
-import TSPGap.OJoin
+module
+
+public import TSPGap.EdmondsTree
+public import TSPGap.ExpFamilyLimit
+public import TSPGap.OJoin
 
 /-!
 # The max-entropy tree distribution exists as a limit
@@ -20,6 +22,8 @@ spanning trees (`exists_treeDist_restrict`), and the exponential-family limit
 pointwise limit of Gibbs distributions.  A Gibbs distribution on the spanning trees is
 exactly a λ-uniform distribution with `lam e = exp (θ e)` (`gibbsTreeDist_isLambdaUniform`).
 -/
+
+@[expose] public section
 
 namespace TSPGap
 open Finset ExpFamily
@@ -106,7 +110,7 @@ theorem offDiagVec_marginal (θ : Sym2 (Fin n) → ℝ) :
 /-- The Gibbs distribution on the spanning trees, as a `TreeDist` for its own marginals. -/
 noncomputable def gibbsTreeDist (hn : 2 ≤ n) (θ : Sym2 (Fin n) → ℝ) :
     TreeDist n (marginal (treeFamily n) θ) :=
-  treeDist_of_isMarginalOf (y := marginal (treeFamily n) θ)
+  treeDist_of_isMarginalOf (y := marginal (treeFamily n) θ) (p := gibbs (treeFamily n) θ)
     (by rw [offDiagVec_marginal]; exact gibbs_isMarginalOf (treeFamily_nonempty hn) θ)
 
 /-- A Gibbs distribution on the spanning trees is λ-uniform, with `lam e = exp (θ e)`. -/

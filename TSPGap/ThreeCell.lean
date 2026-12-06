@@ -3,8 +3,10 @@ Copyright (c) 2026 Troy Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Troy Lee
 -/
-import TSPGap.LayerTails
-import TSPGap.LogConcave
+module
+
+public import TSPGap.LayerTails
+public import TSPGap.LogConcave
 
 /-!
 # The three-cell anti-concentration bound (KKO21 Corollary 5.5)
@@ -40,6 +42,8 @@ full Lemma 5.3 are not needed for it and are not developed here.
 * `three_cell_bound` / `three_cell_bound_two` — the unshifted statements,
   now the `kA = kB = 0` instances.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 

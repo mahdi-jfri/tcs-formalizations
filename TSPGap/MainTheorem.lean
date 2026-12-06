@@ -1,6 +1,8 @@
-import TSPGap.TreeDist
-import TSPGap.InsideAtoms
-import TSPGap.PolygonFamily
+module
+
+public import TSPGap.TreeDist
+public import TSPGap.InsideAtoms
+public import TSPGap.PolygonFamily
 
 /-!
 # KKO22 Theorem 5.2 — the main theorem
@@ -45,6 +47,8 @@ crossing components.  Fact 4.9 is available (`PolygonFamily.lean`), so
 `exists_slack_vector_of_family` at the end of this file states Theorem 5.2
 with `hdeg` replaced by the two *per-polygon* facts that produce it.
 -/
+
+@[expose] public section
 
 namespace TSPGap
 
